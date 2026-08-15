@@ -6,23 +6,67 @@
       body { font: 13px monospace; margin: 8px; }
       textarea { width: 100%; height: 460px; box-sizing: border-box; }
       button { margin-top: 6px; margin-right: 6px; }
+      .tabs { margin-bottom: 6px; }
+      .tabs button[aria-selected="true"] { font-weight: 700; text-decoration: underline; }
+      #hint { color: #777; margin: 6px 0 0; }
     </style>
   </head>
   <body>
+    <div class="tabs">
+      <button id="tab-flow" aria-selected="true">Flow (.mmd)</button>
+      <button id="tab-spec" aria-selected="false">Spec (.json)</button>
+    </div>
     <button id="run">Export current page</button>
     <button id="copy">Copy</button>
-    <button id="dl">Download .mmd</button>
+    <button id="dl">Download</button>
     <textarea id="out" placeholder="Click Export current page..."></textarea>
+    <p id="hint">Spec reads layer names, see GRAMMAR.md.</p>
+
     <script>
       const out = document.getElementById("out");
+      const hint = document.getElementById("hint");
+      const tabs = { flow: document.getElementById("tab-flow"), spec: document.getElementById("tab-spec") };
+      const cache = { flow: "", spec: "" };
+      let mode = "flow";
+
+      function select(next) {
+        mode = next;
+        tabs.flow.setAttribute("aria-selected", String(mode === "flow"));
+        tabs.spec.setAttribute("aria-selected", String(mode === "spec"));
+        out.value = cache[mode];
+        if (!cache[mode]) request();
+      }
+
+      function request() {
+        window.parent.postMessage(mode === "flow" ? "export" : "export-spec", "*");
+      }
+
+      tabs.flow.onclick = () => select("flow");
+      tabs.spec.onclick = () => select("spec");
 
       document.getElementById("run").onclick = () => {
-        window.parent.postMessage("export", "*");
+        cache[mode] = "";
+        request();
       };
 
       window.addEventListener("message", (e) => {
-        if (e.data && e.data.type === "mermaid") {
-          out.value = e.data.payload;
+        const data = e.data;
+        if (!data || !data.type) return;
+        if (data.type === "mermaid") {
+          cache.flow = data.payload;
+          if (mode === "flow") out.value = data.payload;
+        }
+        if (data.type === "ui-spec") {
+          cache.spec = data.payload;
+          if (mode === "spec") out.value = data.payload;
+          try {
+            const warnings = JSON.parse(data.payload).warnings || [];
+            hint.textContent = warnings.length
+              ? warnings.length + " warning(s): " + warnings.join(" | ")
+              : "Spec clean.";
+          } catch (err) {
+            hint.textContent = "Spec is not valid JSON: " + err.message;
+          }
         }
       });
 
@@ -31,10 +75,11 @@
       };
 
       document.getElementById("dl").onclick = () => {
-        const blob = new Blob([out.value], { type: "text/plain" });
+        const isFlow = mode === "flow";
+        const blob = new Blob([out.value], { type: isFlow ? "text/plain" : "application/json" });
         const a = document.createElement("a");
         a.href = URL.createObjectURL(blob);
-        a.download = "flow.mmd";
+        a.download = isFlow ? "flow.mmd" : "ui-spec.json";
         a.click();
       };
     </script>

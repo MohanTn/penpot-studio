@@ -49,8 +49,8 @@ test('a fill whose color matches a library asset gets a ref id', () => {
   const T = loadKit().kit.T;
   const colors = buildColorAssets(T);
   const assets = { fileId: 'file-1', colors };
-  const { boards } = recordGroup('Atoms');
-  const board = boards.find((b) => b.name === 'Atom/Buttons');
+  const { boards } = recordGroup('Buttons');
+  const board = boards.find((b) => b.name === 'Button/Primary');
   const { children } = convertBoard(board, { assets });
   const linked = children.filter((c) => (c.fills || []).some((f) => f.fillColorRefId));
   assert.ok(linked.length > 0, 'at least one fill should link to a library color');
@@ -89,8 +89,8 @@ test('text whose style matches a library typography gets a ref id', () => {
 });
 
 test('without assets, no ref ids are attached (backward compatible)', () => {
-  const { boards } = recordGroup('Atoms');
-  const board = boards.find((b) => b.name === 'Atom/Buttons');
+  const { boards } = recordGroup('Buttons');
+  const board = boards.find((b) => b.name === 'Button/Primary');
   const { frame, children } = convertBoard(board);
   assert.equal((frame.fills || []).some((f) => f.fillColorRefId), false);
   assert.ok(children.every((c) => (c.fills || []).every((f) => !f.fillColorRefId)));

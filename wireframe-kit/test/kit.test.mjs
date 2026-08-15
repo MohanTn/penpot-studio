@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import vm from 'node:vm';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { parsePath, toPenpotContent, contentBounds } from '../tools/svg-path.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const source = fs.readFileSync(path.join(here, '..', 'plugin.js'), 'utf8');
@@ -23,13 +24,17 @@ function mockPenpot() {
       height: 0,
       children: [],
       resize(w, h) { this.width = w; this.height = h; },
-      appendChild(c) { c.parent = this; this.children.push(c); }
+      appendChild(c) { c.parent = this; this.children.push(c); },
+      addFlexLayout() { this.flex = {}; return this.flex; }
     };
     shapes.push(s);
     return s;
   }
 
+  const pages = [{ name: 'Page 1' }];
   const penpot = {
+    createPage: () => { const p = { name: 'Page ' + (pages.length + 1) }; pages.push(p); return p; },
+    openPage: (p) => { penpot.currentPage = p; },
     createBoard: () => shape('board'),
     createRectangle: () => shape('rect'),
     createEllipse: () => shape('ellipse'),
@@ -45,7 +50,7 @@ function mockPenpot() {
     }
   };
 
-  return { penpot, shapes, components, sent, fire: (m) => uiHandler && uiHandler(m) };
+  return { penpot, shapes, components, sent, pages, fire: (m) => uiHandler && uiHandler(m) };
 }
 
 function load() {
@@ -63,8 +68,40 @@ test('exposes the kit api and a non trivial catalog', () => {
   assert.ok(kit.CATALOG.length >= 45, `catalog has ${kit.CATALOG.length} entries`);
   assert.deepEqual(
     [...kit.GROUPS],
-    ['Foundations', 'Navigation', 'Inputs', 'Atoms', 'Data', 'Sections', 'Overlays', 'Templates']
+    ['Foundations', 'Text', 'Canvas', 'Base', 'Buttons', 'Badges', 'Avatars', 'Fields', 'Choice', 'Indicators',
+      'Menu', 'Navigation', 'Data', 'Finance', 'Sections', 'Overlays', 'Feedback', 'Templates', 'Icons']
   );
+});
+
+test('composite sheets are split into one board per component', () => {
+  const { kit } = load();
+  const names = kit.CATALOG.map((c) => c.name);
+  for (const atom of ['Button/Primary', 'Button/Secondary', 'Button/Icon only', 'Base/Card',
+    'Checkbox/Checked', 'Radio/Checked', 'Toggle/On', 'Alert/Error', 'Toast/Success', 'Icon/search']) {
+    assert.ok(names.includes(atom), `catalog exposes ${atom} on its own`);
+  }
+  const oneOrTwoShapes = kit.CATALOG.filter((c) => c.group === 'Buttons');
+  assert.ok(oneOrTwoShapes.length >= 10, 'buttons are individually addressable');
+});
+
+test('name filter builds exactly the requested components', () => {
+  const { kit, shapes } = load();
+  const res = kit.buildKit({ names: ['Button/Primary', 'Base/Card'], asComponents: false });
+  assert.equal(res.boards, 2);
+  const boards = shapes.filter((s) => s.kind === 'board').map((b) => b.name).sort();
+  assert.deepEqual(boards, ['Base/Card', 'Button/Primary']);
+});
+
+test('manifest describes every catalog entry for the ui', () => {
+  const { kit } = load();
+  const m = kit.manifest();
+  assert.equal(m.length, kit.CATALOG.length);
+  for (const e of m) {
+    assert.equal(typeof e.group, 'string');
+    assert.equal(typeof e.name, 'string');
+    assert.ok(e.w > 0 && e.h > 0);
+    assert.equal(e.draw, undefined, 'manifest carries no functions across the bridge');
+  }
 });
 
 test('every catalog entry is well formed and unique', () => {
@@ -128,6 +165,30 @@ test('every icon name used in the kit resolves to a real path', () => {
   }
 });
 
+test('currency glyphs parse and sit inside the 24x24 icon grid', () => {
+  const { kit } = load();
+  const currency = Object.entries(kit.ICONS).filter(([key]) => key.startsWith('currency'));
+  assert.ok(currency.length >= 26, `${currency.length} currency icons`);
+  for (const [key, def] of currency) {
+    const d = typeof def === 'string' ? def : def.d;
+    const segs = parsePath(d);
+    assert.ok(segs.length >= 2, `${key} has segments`);
+    const b = contentBounds(toPenpotContent(segs));
+    assert.ok(b.x >= -0.5 && b.y >= -0.5, `${key} starts inside the grid`);
+    assert.ok(b.x + b.width <= 24.5 && b.y + b.height <= 24.5, `${key} fits the grid`);
+    assert.ok(b.width >= 4 && b.height >= 8, `${key} fills the grid`);
+  }
+});
+
+test('every currency glyph gets its own icon board', () => {
+  const { kit, shapes } = load();
+  kit.buildKit({ groups: ['Icons'], asComponents: false });
+  const names = shapes.filter((s) => s.kind === 'board').map((s) => s.name);
+  for (const key of Object.keys(kit.ICONS).filter((k) => k.startsWith('currency'))) {
+    assert.ok(names.includes('Icon/' + key), `board for ${key}`);
+  }
+});
+
 test('group filter only builds the requested sections', () => {
   const { kit, shapes } = load();
   const res = kit.buildKit({ groups: ['Data'], asComponents: false });
@@ -153,19 +214,89 @@ test('boards laid out in a row do not overlap horizontally', () => {
 
 test('asComponents registers every generated board', () => {
   const { kit, components } = load();
-  const res = kit.buildKit({ groups: ['Atoms'], asComponents: true });
+  const res = kit.buildKit({ groups: ['Buttons'], asComponents: true });
   assert.equal(components.length, res.boards);
   assert.equal(res.components, res.boards);
 });
 
-test('ui bridge answers ready with groups and generate with a summary', () => {
+test('page canvases are empty, fixed width and grow vertically', () => {
+  const { kit, shapes } = load();
+  kit.buildKit({ groups: ['Canvas'], asComponents: false });
+  const canvas = shapes.find((s) => s.kind === 'board' && s.name === 'Canvas/Desktop 1440');
+  assert.equal(canvas.width, 1440);
+  assert.equal(canvas.children.length, 0, 'the shell ships empty');
+  assert.deepEqual(canvas.flex, {
+    dir: 'column',
+    horizontalSizing: 'fix',
+    verticalSizing: 'auto',
+    alignItems: 'start',
+    justifyContent: 'start',
+    rowGap: 0,
+    columnGap: 0,
+    verticalPadding: 0,
+    horizontalPadding: 0
+  });
+
+  const stack = shapes.find((s) => s.kind === 'board' && s.name === 'Canvas/Stack 360');
+  assert.equal(stack.flex.rowGap, 16);
+  assert.equal(stack.flex.horizontalPadding, 16);
+});
+
+test('a canvas still builds when the api has no flex layout', () => {
+  const { kit, shapes, penpot } = load();
+  const plain = penpot.createBoard;
+  penpot.createBoard = () => { const b = plain(); delete b.addFlexLayout; return b; };
+  assert.doesNotThrow(() => kit.buildKit({ names: ['Canvas/Mobile 390'] }));
+  const canvas = shapes.find((s) => s.kind === 'board' && s.name === 'Canvas/Mobile 390');
+  assert.equal(canvas.width, 390);
+  assert.equal(canvas.flex, undefined);
+});
+
+test('the kit lands on a fresh page, named and opened', () => {
+  const { kit, pages, penpot } = load();
+  const res = kit.buildKit({ names: ['Button/Primary'], asComponents: false, pageName: 'Kit v1' });
+  assert.equal(pages.length, 2, 'a page was created');
+  assert.equal(pages[1].name, 'Kit v1');
+  assert.equal(penpot.currentPage, pages[1], 'the new page is opened before drawing');
+  assert.equal(res.page, 'Kit v1');
+});
+
+test('newPage false keeps drawing on the current page', () => {
+  const { kit, pages } = load();
+  const res = kit.buildKit({ names: ['Button/Primary'], newPage: false });
+  assert.equal(pages.length, 1);
+  assert.equal(res.page, null);
+});
+
+test('the page is never narrower than the widest component picked', () => {
+  const { kit, shapes } = load();
+  // a 1440 wide board with a 320 request: the row must still fit it
+  kit.buildKit({ names: ['Nav/Header desktop', 'Button/Primary'], pageWidth: 320 });
+  const boards = shapes.filter((s) => s.kind === 'board');
+  const right = Math.max(...boards.map((b) => b.x + b.width));
+  assert.ok(right >= 1440, `content spans ${right}px`);
+  for (const b of boards) assert.ok(b.x >= 0, 'boards start on the page origin');
+});
+
+test('components pack into rows that fit the requested page width', () => {
+  const { kit, shapes } = load();
+  const width = 1440;
+  const res = kit.buildKit({ groups: ['Buttons'], pageWidth: width });
+  const boards = shapes.filter((s) => s.kind === 'board');
+  for (const b of boards) {
+    assert.ok(b.x + b.width <= width, `${b.name} ends at ${b.x + b.width}, past ${width}`);
+  }
+  assert.ok(res.width <= width && res.width > 0, `used width ${res.width}`);
+});
+
+test('ui bridge answers ready with the catalog and generate with a summary', () => {
   const ctx = load();
   ctx.fire({ type: 'ready' });
-  const groups = ctx.sent.find((m) => m.type === 'groups');
-  assert.deepEqual([...groups.payload], [...ctx.kit.GROUPS]);
+  const catalog = ctx.sent.find((m) => m.type === 'catalog');
+  assert.equal(catalog.payload.length, ctx.kit.CATALOG.length);
 
-  ctx.fire({ type: 'generate', groups: ['Overlays'], asComponents: true });
+  ctx.fire({ type: 'generate', names: ['Button/Primary', 'Button/Ghost'], asComponents: true, pageName: 'Kit v1' });
   const done = ctx.sent.find((m) => m.type === 'done');
-  assert.match(done.payload, /Created \d+ boards and registered \d+ components/);
+  assert.match(done.payload, /Created 2 component boards on a new page "Kit v1", \d+×\d+ px, 2 registered in the library\./);
   assert.ok(!ctx.sent.some((m) => m.type === 'error'));
 });
