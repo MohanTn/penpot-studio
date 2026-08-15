@@ -1,0 +1,119 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      :root { color-scheme: light dark; }
+      body {
+        font: 13px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+        margin: 0; padding: 16px; color: #0F172A; background: #FFFFFF;
+      }
+      h1 { font-size: 15px; margin: 0 0 4px; }
+      p.lead { margin: 0 0 14px; color: #64748B; font-size: 12px; }
+      fieldset { border: 1px solid #E2E8F0; border-radius: 10px; padding: 10px 12px; margin: 0 0 12px; }
+      legend { font-size: 11px; font-weight: 700; letter-spacing: .6px; color: #64748B; padding: 0 4px; }
+      label { display: flex; align-items: center; gap: 8px; padding: 3px 0; cursor: pointer; }
+      .row { display: flex; gap: 8px; margin-bottom: 10px; }
+      button {
+        flex: 1; padding: 9px 12px; border-radius: 8px; border: 1px solid #E2E8F0;
+        background: #FFFFFF; color: #334155; font-weight: 600; cursor: pointer;
+      }
+      button.primary { background: #4F46E5; border-color: #4F46E5; color: #FFFFFF; }
+      button:disabled { opacity: .55; cursor: progress; }
+      .mini { font-size: 11px; color: #94A3B8; }
+      #status {
+        margin-top: 10px; padding: 9px 10px; border-radius: 8px; font-size: 12px;
+        background: #F1F5F9; color: #334155; min-height: 18px;
+      }
+      #status.error { background: #FEF2F2; color: #DC2626; }
+      #status.ok { background: #ECFDF5; color: #059669; }
+    </style>
+  </head>
+  <body>
+    <h1>Modern Wireframe Kit</h1>
+    <p class="lead">Drops a full modern-style UI component library onto the current page.</p>
+
+    <fieldset>
+      <legend>SECTIONS</legend>
+      <div id="groups" class="mini">Loading…</div>
+    </fieldset>
+
+    <fieldset>
+      <legend>OPTIONS</legend>
+      <label><input type="checkbox" id="asComponents" checked /> Register each board as a library component</label>
+    </fieldset>
+
+    <div class="row">
+      <button id="all">Select all</button>
+      <button id="none">Clear</button>
+    </div>
+    <div class="row">
+      <button id="run" class="primary">Generate kit</button>
+    </div>
+
+    <div id="status">Pick the sections you need, then generate.</div>
+
+    <script>
+      var groupsEl = document.getElementById("groups");
+      var statusEl = document.getElementById("status");
+      var runBtn = document.getElementById("run");
+
+      function send(msg) { window.parent.postMessage(msg, "*"); }
+
+      function setStatus(text, kind) {
+        statusEl.textContent = text;
+        statusEl.className = kind || "";
+      }
+
+      function renderGroups(list) {
+        groupsEl.innerHTML = "";
+        list.forEach(function (g) {
+          var label = document.createElement("label");
+          var cb = document.createElement("input");
+          cb.type = "checkbox";
+          cb.value = g;
+          cb.checked = true;
+          cb.className = "group";
+          label.appendChild(cb);
+          label.appendChild(document.createTextNode(g));
+          groupsEl.appendChild(label);
+        });
+      }
+
+      function selected() {
+        return Array.prototype.slice
+          .call(document.querySelectorAll("input.group:checked"))
+          .map(function (c) { return c.value; });
+      }
+
+      document.getElementById("all").onclick = function () {
+        document.querySelectorAll("input.group").forEach(function (c) { c.checked = true; });
+      };
+      document.getElementById("none").onclick = function () {
+        document.querySelectorAll("input.group").forEach(function (c) { c.checked = false; });
+      };
+
+      runBtn.onclick = function () {
+        var groups = selected();
+        if (!groups.length) { setStatus("Select at least one section.", "error"); return; }
+        runBtn.disabled = true;
+        setStatus("Generating " + groups.length + " section(s)…");
+        send({
+          type: "generate",
+          groups: groups,
+          asComponents: document.getElementById("asComponents").checked
+        });
+      };
+
+      window.addEventListener("message", function (e) {
+        var data = e.data;
+        if (!data || !data.type) return;
+        if (data.type === "groups") renderGroups(data.payload);
+        if (data.type === "done") { runBtn.disabled = false; setStatus(data.payload, "ok"); }
+        if (data.type === "error") { runBtn.disabled = false; setStatus("Failed: " + data.payload, "error"); }
+      });
+
+      send({ type: "ready" });
+    </script>
+  </body>
+</html>

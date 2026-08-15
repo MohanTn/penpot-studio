@@ -1,0 +1,7 @@
+{
+  "name": "Modern Wireframe Kit",
+  "host": "http://localhost:4401",
+  "code": "plugin.js",
+  "description": "Generate a modern-style UI wireframe library: headers, hamburger nav, dropdowns, inputs, KPI cards, hero sections, tabs, tables, charts, overlays and page templates.",
+  "permissions": ["content:read", "content:write", "library:read", "library:write"]
+}

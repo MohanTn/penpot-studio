@@ -1,0 +1,13 @@
+{
+  "name": "penpot-wireframe-kit",
+  "version": "1.1.0",
+  "private": true,
+  "description": "Modern-style UI wireframe component library for Penpot: a plugin that draws it on the canvas, and a builder that emits an importable .penpot library file.",
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "serve": "python3 -m http.server 4401",
+    "build:penpot": "node tools/build-penpot-file.mjs",
+    "verify:penpot": "node tools/verify-penpot-file.mjs",
+    "preview": "node tools/preview.mjs"
+  }
+}

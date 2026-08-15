@@ -1,0 +1,42 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      body { font: 13px monospace; margin: 8px; }
+      textarea { width: 100%; height: 460px; box-sizing: border-box; }
+      button { margin-top: 6px; margin-right: 6px; }
+    </style>
+  </head>
+  <body>
+    <button id="run">Export current page</button>
+    <button id="copy">Copy</button>
+    <button id="dl">Download .mmd</button>
+    <textarea id="out" placeholder="Click Export current page..."></textarea>
+    <script>
+      const out = document.getElementById("out");
+
+      document.getElementById("run").onclick = () => {
+        window.parent.postMessage("export", "*");
+      };
+
+      window.addEventListener("message", (e) => {
+        if (e.data && e.data.type === "mermaid") {
+          out.value = e.data.payload;
+        }
+      });
+
+      document.getElementById("copy").onclick = () => {
+        navigator.clipboard.writeText(out.value);
+      };
+
+      document.getElementById("dl").onclick = () => {
+        const blob = new Blob([out.value], { type: "text/plain" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "flow.mmd";
+        a.click();
+      };
+    </script>
+  </body>
+</html>

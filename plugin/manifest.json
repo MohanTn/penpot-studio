@@ -1,0 +1,7 @@
+{
+  "name": "Mermaid Flow Export",
+  "host": "http://localhost:4400",
+  "code": "plugin.js",
+  "description": "Walk boards + click interactions on the current page and export them as a mermaid flowchart.",
+  "permissions": ["content:read"]
+}
