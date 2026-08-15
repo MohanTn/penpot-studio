@@ -96,7 +96,37 @@
     logout: 'M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9',
     more: { d: 'M12 13a1 1 0 1 0 0-2 1 1 0 0 0 0 2zM12 6a1 1 0 1 0 0-2 1 1 0 0 0 0 2zM12 20a1 1 0 1 0 0-2 1 1 0 0 0 0 2z', fill: true },
     quote: { d: 'M7 7H3v6h4v6H1V9a6 6 0 0 1 6-6zm14 0h-4v6h4v6h-6V9a6 6 0 0 1 6-6z', fill: true },
-    play: { d: 'M6 4l14 8-14 8z', fill: true }
+    play: { d: 'M6 4l14 8-14 8z', fill: true },
+
+    /* Currency glyphs, drawn as strokes on the same 24x24 grid as the icons
+     * above so they inherit U.icon's colour, size and stroke weight instead of
+     * being typed as text in whatever font the board happens to use. */
+    currencyDollar: 'M12 2.5v19M17 6.5H10a3.5 3.5 0 0 0 0 7h4a3.5 3.5 0 0 1 0 7H7',
+    currencyCent: 'M16.5 8.6a5 5 0 1 0 0 6.8M12 3v18',
+    currencyEuro: 'M18 7.2a7 7 0 1 0 0 9.6M4.5 10.5h9.5M4.5 14h8.5',
+    currencyPound: 'M17 6.4A3.7 3.7 0 0 0 10.2 8.2v7.4A3.9 3.9 0 0 1 7 19.4M6.5 12.4h7M7 19.4h11',
+    currencyYen: 'M6 4.5l6 8 6-8M12 12.5v7M7.5 13.8h9M7.5 17.2h9',
+    currencyRupee: 'M6 4.5h12M6 9h12M15 4.5c0 4.8-3.6 6.8-9 6.8l8.5 8.2',
+    currencyWon: 'M4 5l3.5 14L12 8l4.5 11L20 5M5.5 10.5h13M6.5 14h11',
+    currencyRuble: 'M9.5 20V4.5h4a4.2 4.2 0 0 1 0 8.4h-4M6 16.5h8',
+    currencyLira: 'M11 20.5V4M6.5 10l7-3.5M6.5 14l7-3.5M11 20.5a7 7 0 0 0 7-7',
+    currencyShekel: 'M5 5.5h6.5v13M13 5.5h6v13',
+    currencyPeso: 'M9.5 20V4.5h4a4.2 4.2 0 0 1 0 8.4h-4M6 8h11M6 11h11',
+    currencyFranc: 'M18 4.5H9.5v15M9.5 11.5h6.5M6.5 15.5h8',
+    currencyNaira: 'M6 20V4l12 16V4M4.5 10h15M4.5 14h15',
+    currencyHryvnia: 'M17 7.5A4.6 4.6 0 0 0 9 9.2c0 4.3 7 3.4 7 7.3a4.2 4.2 0 0 1-7 2.6M5 10.5h14M5 14h14',
+    currencyTenge: 'M5 4.5h14M5 9h14M12 9v11',
+    currencyLari: 'M16.5 8.4a6 6 0 1 0 0 7.2M12 3v9M5.5 20.5h13',
+    currencyManat: 'M12 3v18M6 20.5v-6a6 6 0 0 1 12 0v6',
+    currencyCedi: 'M17.5 8.2a6.5 6.5 0 1 0 0 7.6M13.5 3l-3 18',
+    currencyBaht: 'M12 2.5v19M8.5 6h5a3.2 3.2 0 0 1 0 6.4H8.5M8.5 12.4h5.5a3.4 3.4 0 0 1 0 6.8H8.5V6',
+    currencyKip: 'M8.5 4.5v15M16 4.5l-7.5 7.5 7.5 7.5M5.5 9h8',
+    currencyTugrik: 'M5 5h14M12 5v14.5M8.5 10h7',
+    currencyGuarani: 'M18 8.2A6.5 6.5 0 1 0 18 16.5V13h-3.5M12 3v18',
+    currencyColon: 'M17 8.4a6.5 6.5 0 1 0 0 7.2M14.5 3.5l-4.5 17M10.5 3.5l-4.5 17',
+    currencyDong: 'M15.5 15a4 4 0 1 0-8 0 4 4 0 0 0 8 0M15.5 4.5V19M12.5 7.5h6M7 21.5h11',
+    currencyBitcoin: 'M9 5.5h5a3.2 3.2 0 0 1 0 6.3H9M9 11.8h5.8a3.4 3.4 0 0 1 0 6.7H9V5.5M11.5 3v2.5M15 3v2.5M11.5 18.5V21M15 18.5V21',
+    currencyGeneric: 'M12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8M15.2 8.8 18 6M8.8 8.8 6 6M15.2 15.2 18 18M8.8 15.2 6 18'
   };
 
   /* ------------------------------------------------------------- utilities */
@@ -368,6 +398,15 @@
     return h;
   };
 
+  /* validation and interaction states share one accent colour across controls */
+  U.stateColor = function (state) {
+    if (state === 'error') return T.danger;
+    if (state === 'warning') return T.warn;
+    if (state === 'success') return T.success;
+    if (state === 'focus') return T.primary;
+    return null;
+  };
+
   U.field = function (b, x, y, w, o) {
     o = o || {};
     var state = o.state || 'default';
@@ -380,7 +419,7 @@
     if (state === 'focus') {
       U.rect(b, x - 3, cy - 3, w + 6, h + 6, { radius: T.R.md + 3, fill: T.primarySoft, name: 'focus ring' });
     }
-    var bd = state === 'error' ? T.danger : state === 'focus' ? T.primary : T.line;
+    var bd = U.stateColor(state) || T.line;
     U.rect(b, x, cy, w, h, {
       radius: o.radius == null ? T.R.md : o.radius,
       fill: state === 'disabled' ? T.lineSoft : T.surface,
@@ -393,7 +432,10 @@
       U.icon(b, tx, cy + (h - 18) / 2, 18, o.icon, T.faint);
       tx += 28;
     }
-    var trailing = o.trailingIcon ? 40 : 14;
+    /* validation states get their own trailing affordance unless one is set */
+    var trailIcon = o.trailingIcon ||
+      (state === 'success' ? 'checkCircle' : (state === 'error' || state === 'warning') ? 'alert' : null);
+    var trailing = trailIcon ? 40 : 14;
     var val = o.value != null ? o.value : (o.placeholder || '');
     U.text(b, tx, cy, Math.max(20, w - (tx - x) - trailing), h, val, {
       size: 14,
@@ -403,10 +445,10 @@
     if (o.value != null && state === 'focus') {
       U.rect(b, tx + U.measure(o.value, 14, 400) + 1, cy + (h - 20) / 2, 1.5, 20, { fill: T.primary, name: 'caret' });
     }
-    if (o.trailingIcon) U.icon(b, x + w - 34, cy + (h - 18) / 2, 18, o.trailingIcon, T.faint);
+    if (trailIcon) U.icon(b, x + w - 34, cy + (h - 18) / 2, 18, trailIcon, U.stateColor(state) || T.faint);
     cy += h;
     if (o.helper) {
-      U.text(b, x, cy + 6, w, 16, o.helper, { size: 12, color: state === 'error' ? T.danger : T.muted });
+      U.text(b, x, cy + 6, w, 16, o.helper, { size: 12, color: U.stateColor(state) || T.muted });
       cy += 22;
     }
     return cy - y;
@@ -465,6 +507,117 @@
     return h;
   };
 
+  U.money = function (v, o) {
+    o = o || {};
+    var neg = v < 0;
+    var n0 = Math.round(Math.abs(v));
+    var s = String(n0);
+    var out = '';
+    while (s.length > 3) {
+      out = ',' + s.slice(-3) + out;
+      s = s.slice(0, -3);
+    }
+    out = s + out;
+    return (neg ? '-' : '') + (o.symbol == null ? '$' : o.symbol) + out;
+  };
+
+  U.pct = function (part, total) {
+    return total ? Math.round((part / total) * 100) : 0;
+  };
+
+  /* Donut segments are emitted as filled arc paths: the .penpot exporter
+   * understands path arcs, but not <circle> with a dash array. */
+  U.donut = function (b, x, y, size, segments, o) {
+    o = o || {};
+    var total = segments.reduce(function (s, g) { return s + g.value; }, 0) || 1;
+    var r = size / 2;
+    var ir = r - (o.thickness || Math.max(14, size * 0.16));
+    var body = '';
+    var a = -Math.PI / 2;
+    var pad = segments.length > 1 ? (o.gapAngle == null ? 0.02 : o.gapAngle) : 0;
+    segments.forEach(function (g) {
+      var span = (g.value / total) * Math.PI * 2;
+      var a0 = a + pad / 2;
+      var a1 = a + span - pad / 2;
+      a += span;
+      if (a1 <= a0) return;
+      var big = (a1 - a0) > Math.PI ? 1 : 0;
+      body += '<path d="M' + n(r + r * Math.cos(a0)) + ' ' + n(r + r * Math.sin(a0)) +
+        'A' + n(r) + ' ' + n(r) + ' 0 ' + big + ' 1 ' + n(r + r * Math.cos(a1)) + ' ' + n(r + r * Math.sin(a1)) +
+        'L' + n(r + ir * Math.cos(a1)) + ' ' + n(r + ir * Math.sin(a1)) +
+        'A' + n(ir) + ' ' + n(ir) + ' 0 ' + big + ' 0 ' + n(r + ir * Math.cos(a0)) + ' ' + n(r + ir * Math.sin(a0)) +
+        'Z" fill="' + g.color + '" stroke="none"/>';
+    });
+    var markup = '<svg xmlns="http://www.w3.org/2000/svg" width="' + n(size) + '" height="' + n(size) +
+      '" viewBox="0 0 ' + n(size) + ' ' + n(size) + '" fill="none">' + body + '</svg>';
+    var g2 = U.svg(b, x, y, size, size, markup, o.name || 'chart/donut');
+    if (g2) return g2;
+    return U.ellipse(b, x, y, size, size, { fill: 'none', border: T.line, borderWidth: 16, name: 'chart/donut-fallback' });
+  };
+
+  /* one horizontal bar split by category */
+  U.stackedBar = function (b, x, y, w, h, segments, o) {
+    o = o || {};
+    var total = segments.reduce(function (s, g) { return s + g.value; }, 0) || 1;
+    var cx = x;
+    segments.forEach(function (g, i) {
+      var sw = (g.value / total) * w;
+      if (i === segments.length - 1) sw = x + w - cx;
+      U.rect(b, cx, y, Math.max(2, sw), h, {
+        radius: o.radius == null ? 0 : o.radius,
+        fill: g.color,
+        name: 'segment: ' + (g.name || i)
+      });
+      cx += sw;
+    });
+  };
+
+  /* Turns a board into a vertical auto layout: the width stays fixed at the
+   * breakpoint, the height grows with whatever you stack inside, so a long page
+   * design never has to be resized by hand. No-ops on APIs without flex layout. */
+  U.autoHeight = function (board, o) {
+    o = o || {};
+    try {
+      if (!board || typeof board.addFlexLayout !== 'function') return null;
+      var fl = board.addFlexLayout();
+      if (!fl) return null;
+      fl.dir = o.dir || 'column';
+      fl.horizontalSizing = 'fix';
+      /* grow:false pins the height too, for a canvas that must stay the size of
+       * a device screen instead of scrolling */
+      fl.verticalSizing = o.grow === false ? 'fix' : 'auto';
+      fl.alignItems = o.alignItems || 'start';
+      fl.justifyContent = o.justifyContent || 'start';
+      fl.rowGap = o.gap == null ? 0 : o.gap;
+      fl.columnGap = o.gap == null ? 0 : o.gap;
+      fl.verticalPadding = o.padY == null ? 0 : o.padY;
+      fl.horizontalPadding = o.padX == null ? 0 : o.padX;
+      return fl;
+    } catch (e) {
+      return null;
+    }
+  };
+
+  /* wrapping legend: dot plus label, folded onto a new line when it runs out
+   * of width, so a seven category legend never bleeds past its board */
+  U.legend = function (b, x, y, w, items, o) {
+    o = o || {};
+    var size = o.size || 11;
+    var lineH = o.lineH || 18;
+    var lx = x, ly = y;
+    items.forEach(function (c) {
+      var lw = U.measure(c.name, size, 400) + 24;
+      if (lx !== x && (lx + lw) > x + w) {
+        lx = x;
+        ly += lineH;
+      }
+      U.ellipse(b, lx, ly + (lineH - 8) / 2, 8, 8, { fill: c.color, name: 'legend dot' });
+      U.text(b, lx + 13, ly, lw, lineH, c.name, { size: size, color: o.color || T.muted });
+      lx += lw + 6;
+    });
+    return ly + lineH - y;
+  };
+
   U.sectionHeading = function (b, x, y, w, eyebrow, title, sub, align) {
     var cy = y;
     if (eyebrow) {
@@ -486,70 +639,20 @@
 
   var K = {};
 
-  K.colorStyles = function (b, x, y, w) {
-    U.text(b, x + 24, y + 22, w - 48, 24, 'Color styles', { size: 18, weight: 700 });
-    U.text(b, x + 24, y + 46, w - 48, 18, 'Pastel brand hues above, indigo biased neutrals below', { size: 13, color: T.muted });
-    var rows = [
-      [['indigo', T.primary], ['orchid', T.orchid], ['rose', T.rose], ['blush', T.blush], ['success', T.success], ['danger', T.danger]],
-      [['ink', T.ink], ['body', T.body], ['muted', T.muted], ['faint', T.faint], ['line', T.line], ['canvas', T.canvas]]
-    ];
-    rows.forEach(function (row, r) {
-      row.forEach(function (c, i) {
-        var cx = x + 24 + i * 96;
-        var cy = y + 86 + r * 110;
-        U.rect(b, cx, cy, 80, 56, { fill: c[1], radius: T.R.md, border: T.line, name: 'swatch/' + c[0] });
-        U.text(b, cx, cy + 62, 80, 16, c[0], { size: 11, weight: 600, color: T.body });
-        U.text(b, cx, cy + 78, 80, 16, c[1], { size: 10, color: T.faint });
-      });
-    });
-  };
-
-  K.typeStyles = function (b, x, y, w) {
-    U.text(b, x + 24, y + 22, w - 48, 24, 'Typography scale', { size: 18, weight: 700 });
-    var specs = [
-      ['Display', 48, 700, 'Build faster'],
-      ['H1', 32, 700, 'Section headline'],
-      ['H2', 24, 700, 'Subsection headline'],
-      ['H3', 18, 600, 'Card title'],
-      ['Body L', 16, 400, 'Comfortable reading size for marketing copy.'],
-      ['Body', 14, 400, 'Default UI text used across the product surface.'],
-      ['Caption', 12, 500, 'Helper text and metadata'],
-      ['Overline', 11, 700, 'EYEBROW LABEL']
-    ];
-    var cy = y + 60;
-    specs.forEach(function (s) {
-      U.text(b, x + 24, cy, 110, s[1] * 1.4, s[0] + ' / ' + s[1], { size: 11, color: T.faint, weight: 600 });
-      U.text(b, x + 150, cy, w - 174, s[1] * 1.4, s[3], {
-        size: s[1], weight: s[2], color: T.ink, tracking: s[1] > 24 ? -0.8 : 0
-      });
-      cy += s[1] * 1.4 + 12;
-    });
-  };
-
-  K.spacingStyles = function (b, x, y, w) {
-    U.text(b, x + 24, y + 22, w - 48, 24, 'Spacing, radius, elevation', { size: 18, weight: 700 });
-    var steps = [4, 8, 12, 16, 24, 32, 48];
-    steps.forEach(function (s, i) {
-      var cx = x + 24 + i * 76;
-      U.rect(b, cx, y + 68 + (48 - s), s, s, { fill: T.primary, radius: 2, name: 'space/' + s });
-      U.text(b, cx, y + 124, 60, 16, s + 'px', { size: 11, color: T.muted });
-    });
-    var radii = [['sm', T.R.sm], ['md', T.R.md], ['lg', T.R.lg], ['xl', T.R.xl], ['pill', T.R.pill]];
-    radii.forEach(function (r, i) {
-      var cx = x + 24 + i * 76;
-      U.rect(b, cx, y + 160, 56, 44, { fill: T.lineSoft, border: T.line, radius: r[1], name: 'radius/' + r[0] });
-      U.text(b, cx, y + 208, 60, 16, r[0], { size: 11, color: T.muted });
-    });
-  };
-
-  K.headerDesktop = function (b, x, y, w, h) {
+  /* The brand lock up is opt in: next to a sidebar or any left panel that
+   * already carries the mark and the app name, repeating it in the header is
+   * redundant, so the standalone header component ships without it. */
+  K.headerDesktop = function (b, x, y, w, h, o) {
+    var brand = !!(o && o.brand);
     U.rect(b, x, y, w, h, { fill: T.surface, name: 'header surface' });
     U.line(b, x, y + h - 1, w);
-    U.rect(b, x + 32, y + (h - 32) / 2, 32, 32, { fill: T.primary, radius: T.R.md, name: 'logo mark' });
-    U.text(b, x + 46, y + (h - 32) / 2, 32, 32, 'N', { size: 16, weight: 700, color: T.white, align: 'left' });
-    U.text(b, x + 74, y, 120, h, 'Northwind', { size: 17, weight: 700, color: T.ink, tracking: -0.3 });
+    if (brand) {
+      U.rect(b, x + 32, y + (h - 32) / 2, 32, 32, { fill: T.primary, radius: T.R.md, name: 'logo mark' });
+      U.text(b, x + 46, y + (h - 32) / 2, 32, 32, 'N', { size: 16, weight: 700, color: T.white, align: 'left' });
+      U.text(b, x + 74, y, 120, h, 'Northwind', { size: 17, weight: 700, color: T.ink, tracking: -0.3 });
+    }
     var links = ['Product', 'Solutions', 'Pricing', 'Docs'];
-    var lx = x + 210;
+    var lx = x + (brand ? 210 : 32);
     links.forEach(function (l, i) {
       var lw = U.measure(l, 14, 500) + 8;
       U.text(b, lx, y, lw, h, l, { size: 14, weight: i === 0 ? 600 : 500, color: i === 0 ? T.ink : T.muted });
@@ -716,42 +819,6 @@
     U.text(b, x + w - 400, y + h - 44, 320, 20, 'Privacy  ·  Terms  ·  Cookies', { size: 12, color: T.faint, align: 'right' });
   };
 
-  K.inputStates = function (b, x, y, w) {
-    U.text(b, x + 24, y + 22, w - 48, 24, 'Text field states', { size: 18, weight: 700 });
-    var col = (w - 72) / 2;
-    var specs = [
-      { label: 'Default', placeholder: 'you@company.com', helper: 'We never share your email' },
-      { label: 'Focused', value: 'mohan@northwind.io', state: 'focus', helper: 'Typing…' },
-      { label: 'Filled', value: 'mohan@northwind.io', helper: ' ' },
-      { label: 'Error', value: 'mohan@', state: 'error', helper: 'Enter a valid email address' },
-      { label: 'Disabled', value: 'locked@company.com', state: 'disabled', helper: 'Managed by your admin' },
-      { label: 'With icon + action', placeholder: 'Search customers', icon: 'search', trailingIcon: 'x', helper: 'Leading and trailing slots' }
-    ];
-    specs.forEach(function (s, i) {
-      var cx = x + 24 + (i % 2) * (col + 24);
-      var cy = y + 64 + Math.floor(i / 2) * 116;
-      U.field(b, cx, cy, col, s);
-    });
-  };
-
-  K.textarea = function (b, x, y, w, h) {
-    U.text(b, x + 20, y + 18, w - 40, 18, 'Description', { size: 13, weight: 600, color: T.body });
-    U.rect(b, x + 20, y + 42, w - 40, h - 96, { radius: T.R.md, fill: T.surface, border: T.line, name: 'textarea' });
-    U.text(b, x + 34, y + 56, w - 68, 72,
-      'Multi line text box for longer form content. Placeholder copy shows the expected tone and length.',
-      { size: 14, color: T.faint, valign: 'top', leading: 1.5 });
-    U.rect(b, x + w - 40, y + h - 62, 12, 12, { fill: 'none', border: T.line, radius: 2, name: 'resize handle' });
-    U.text(b, x + 20, y + h - 42, w - 140, 16, 'Markdown supported', { size: 12, color: T.muted });
-    U.text(b, x + w - 120, y + h - 42, 100, 16, '128 / 500', { size: 12, color: T.faint, align: 'right' });
-  };
-
-  K.dropdownClosed = function (b, x, y, w, h) {
-    U.text(b, x + 20, y + 16, w - 40, 18, 'Country', { size: 13, weight: 600, color: T.body });
-    U.rect(b, x + 20, y + 40, w - 40, 44, { radius: T.R.md, fill: T.surface, border: T.line, name: 'select control' });
-    U.text(b, x + 34, y + 40, w - 90, 44, 'Select a country', { size: 14, color: T.faint });
-    U.icon(b, x + w - 46, y + 53, 18, 'chevronDown', T.muted);
-  };
-
   K.dropdownOpen = function (b, x, y, w, h) {
     U.text(b, x + 20, y + 16, w - 40, 18, 'Country', { size: 13, weight: 600, color: T.body });
     U.rect(b, x + 17, y + 37, w - 34, 50, { radius: T.R.md + 3, fill: T.primarySoft, name: 'focus ring' });
@@ -779,32 +846,6 @@
     U.icon(b, x + 36, y + (h - 20) / 2, 20, 'search', T.faint);
     U.text(b, x + 66, y, w - 200, h, 'Search customers, orders, invoices…', { size: 14, color: T.faint });
     U.pill(b, x + w - 108, y + (h - 24) / 2, 'Ctrl K', { bg: T.lineSoft, fg: T.muted, size: 11, height: 24 });
-  };
-
-  K.choiceControls = function (b, x, y, w) {
-    U.text(b, x + 24, y + 20, w - 48, 20, 'Checkbox', { size: 13, weight: 700, color: T.faint, tracking: 0.6 });
-    U.checkbox(b, x + 24, y + 48, 'Email notifications', { state: 'checked' });
-    U.checkbox(b, x + 24, y + 84, 'SMS notifications', { state: 'default' });
-    U.checkbox(b, x + 24, y + 120, 'Select all (partial)', { state: 'mixed' });
-    U.checkbox(b, x + 24, y + 156, 'Locked option', { state: 'disabled' });
-    U.text(b, x + 24, y + 196, w - 48, 20, 'Radio', { size: 13, weight: 700, color: T.faint, tracking: 0.6 });
-    U.radio(b, x + 24, y + 224, 'Monthly billing', { state: 'checked' });
-    U.radio(b, x + 24, y + 260, 'Annual billing (save 20%)', { state: 'default' });
-    U.radio(b, x + 24, y + 296, 'Custom invoice', { state: 'disabled' });
-  };
-
-  K.toggleSlider = function (b, x, y, w) {
-    U.text(b, x + 24, y + 20, w - 48, 20, 'Toggle', { size: 13, weight: 700, color: T.faint, tracking: 0.6 });
-    U.toggle(b, x + 24, y + 48, { on: true, label: 'Two factor auth' });
-    U.toggle(b, x + 24, y + 88, { on: false, label: 'Beta features' });
-    U.text(b, x + 24, y + 132, w - 48, 20, 'Slider', { size: 13, weight: 700, color: T.faint, tracking: 0.6 });
-    var sw = w - 48;
-    U.rect(b, x + 24, y + 168, sw, 6, { radius: T.R.pill, fill: T.lineSoft, name: 'slider track' });
-    U.rect(b, x + 24, y + 168, sw * 0.62, 6, { radius: T.R.pill, fill: T.primary, name: 'slider fill' });
-    U.ellipse(b, x + 24 + sw * 0.62 - 11, y + 160, 22, 22, { fill: T.white, border: T.primary, borderWidth: 2, name: 'slider knob' });
-    U.text(b, x + 24, y + 186, sw, 18, '$0', { size: 12, color: T.muted });
-    U.text(b, x + 24, y + 186, sw, 18, '$620 / mo', { size: 12, weight: 600, color: T.ink, align: 'center' });
-    U.text(b, x + 24, y + 186, sw, 18, '$1,000', { size: 12, color: T.muted, align: 'right' });
   };
 
   K.datePicker = function (b, x, y, w, h) {
@@ -870,108 +911,63 @@
     U.text(b, cx, y + h - 60, cw, 20, 'No account?  Create one', { size: 13, color: T.muted, align: 'center' });
   };
 
-  K.buttons = function (b, x, y, w) {
-    U.text(b, x + 24, y + 20, w - 48, 20, 'Variants', { size: 13, weight: 700, color: T.faint, tracking: 0.6 });
-    var cx = x + 24;
-    [['Primary', 'primary'], ['Secondary', 'secondary'], ['Soft', 'soft'], ['Ghost', 'ghost'], ['Danger', 'danger']].forEach(function (v) {
-      cx += U.button(b, cx, y + 48, v[0], { variant: v[1] }) + 12;
+  /* Login screens are sized to the device, never scrolled: the form sits in the
+   * middle of the exact viewport it will ship on. */
+  K.loginSplit = function (b, x, y, w, h) {
+    var pw = Math.round(w * 0.46);
+    U.rect(b, x, y, w, h, { fill: T.surface, name: 'screen background' });
+    U.rect(b, x, y, pw, h, { fill: T.primary, name: 'brand panel' });
+    U.ellipse(b, x + 24, y + h - 360, 320, 320, { fill: T.white, opacity: 0.06, name: 'blob' });
+    U.ellipse(b, x + pw - 260, y + 24, 220, 220, { fill: T.white, opacity: 0.05, name: 'blob' });
+    U.rect(b, x + 72, y + 64, 40, 40, { fill: T.white, radius: T.R.md, name: 'logo mark' });
+    U.text(b, x + 72, y + 64, 40, 40, 'N', { size: 18, weight: 700, color: T.primary, align: 'center' });
+    U.text(b, x + 124, y + 64, 200, 40, 'Northwind', { size: 18, weight: 700, color: T.white });
+    U.text(b, x + 72, y + h / 2 - 140, pw - 144, 120, 'Every number in one place.', {
+      size: 40, weight: 700, color: T.white, tracking: -1, leading: 1.2, valign: 'top'
     });
-    U.text(b, x + 24, y + 108, w - 48, 20, 'With icon, icon only, disabled', { size: 13, weight: 700, color: T.faint, tracking: 0.6 });
-    cx = x + 24;
-    cx += U.button(b, cx, y + 136, 'New report', { icon: 'plus' }) + 12;
-    cx += U.button(b, cx, y + 136, 'Continue', { variant: 'secondary', icon: 'arrowRight', iconSide: 'right' }) + 12;
-    cx += U.iconButton(b, cx, y + 136, 44, 'settings', {}) + 12;
-    cx += U.iconButton(b, cx, y + 136, 44, 'more', {}) + 12;
-    U.button(b, cx, y + 136, 'Disabled', { disabled: true });
-    U.text(b, x + 24, y + 196, w - 48, 20, 'Sizes', { size: 13, weight: 700, color: T.faint, tracking: 0.6 });
-    cx = x + 24;
-    cx += U.button(b, cx, y + 228, 'Small', { size: 'sm' }) + 12;
-    cx += U.button(b, cx, y + 223, 'Medium', { size: 'md' }) + 12;
-    U.button(b, cx, y + 219, 'Large', { size: 'lg' });
-  };
-
-  K.badges = function (b, x, y, w) {
-    U.text(b, x + 24, y + 20, w - 48, 20, 'Status pills', { size: 13, weight: 700, color: T.faint, tracking: 0.6 });
-    var cx = x + 24;
-    [['Active', T.successSoft, T.success], ['Pending', T.warnSoft, T.warn], ['Failed', T.dangerSoft, T.danger],
-     ['Draft', T.lineSoft, T.muted], ['New', T.primarySoft, T.primary]].forEach(function (p) {
-      cx += U.pill(b, cx, y + 48, p[0], { bg: p[1], fg: p[2], height: 26 }) + 10;
+    U.text(b, x + 72, y + h / 2 - 10, pw - 144, 60, 'Track revenue, spend and runway across every workspace you own.', {
+      size: 16, color: T.white, leading: 1.6, valign: 'top'
     });
-    U.text(b, x + 24, y + 90, w - 48, 20, 'Counters and tags', { size: 13, weight: 700, color: T.faint, tracking: 0.6 });
-    cx = x + 24;
-    cx += U.pill(b, cx, y + 118, '3', { bg: T.danger, fg: T.white, width: 26, height: 26, radius: T.R.pill }) + 10;
-    cx += U.pill(b, cx, y + 118, '99+', { bg: T.primary, fg: T.white, height: 26 }) + 10;
-    cx += U.pill(b, cx, y + 118, 'Design', { bg: T.surface, fg: T.body, border: T.line, height: 26, radius: T.R.sm }) + 10;
-    cx += U.pill(b, cx, y + 118, 'Engineering', { bg: T.surface, fg: T.body, border: T.line, height: 26, radius: T.R.sm }) + 10;
-    var tw = U.pill(b, cx, y + 118, 'Removable', { bg: T.lineSoft, fg: T.body, height: 26, radius: T.R.sm, padX: 12, width: 108 });
-    U.icon(b, cx + tw - 22, y + 124, 14, 'x', T.muted);
-    U.text(b, x + 24, y + 160, w - 48, 20, 'Trend deltas', { size: 13, weight: 700, color: T.faint, tracking: 0.6 });
-    cx = x + 24;
-    cx += U.pill(b, cx, y + 188, '+12.4%', { bg: T.successSoft, fg: T.success, height: 26, icon: 'trendUp', padX: 8 }) + 10;
-    U.pill(b, cx, y + 188, '-3.1%', { bg: T.dangerSoft, fg: T.danger, height: 26, icon: 'trendDown', padX: 8 });
-  };
-
-  K.avatars = function (b, x, y, w) {
-    U.text(b, x + 24, y + 20, w - 48, 20, 'Sizes', { size: 13, weight: 700, color: T.faint, tracking: 0.6 });
-    var cx = x + 24;
-    [24, 32, 40, 48].forEach(function (s, i) {
-      U.avatar(b, cx, y + 48 + (48 - s) / 2, s, { initials: 'MT', tone: i });
-      cx += s + 14;
-    });
-    U.text(b, cx + 10, y + 48, 120, 48, 'Initials', { size: 12, color: T.muted });
-    U.text(b, x + 24, y + 116, w - 48, 20, 'Stacked group and presence', { size: 13, weight: 700, color: T.faint, tracking: 0.6 });
-    cx = x + 24;
-    ['AB', 'CD', 'EF'].forEach(function (t, i) {
-      U.avatar(b, cx + i * 26, y + 146, 36, { initials: t, tone: i + 1, ring: true });
-    });
-    U.ellipse(b, cx + 78, y + 146, 36, 36, { fill: T.lineSoft, border: T.white, borderWidth: 2, name: 'overflow' });
-    U.text(b, cx + 78, y + 146, 36, 36, '+8', { size: 12, weight: 700, color: T.muted, align: 'center' });
-    U.avatar(b, cx + 150, y + 146, 36, { initials: 'MT', tone: 0 });
-    U.ellipse(b, cx + 176, y + 172, 12, 12, { fill: T.success, border: T.white, borderWidth: 2, name: 'presence' });
-  };
-
-  K.progressStepper = function (b, x, y, w) {
-    U.text(b, x + 24, y + 20, w - 48, 20, 'Progress', { size: 13, weight: 700, color: T.faint, tracking: 0.6 });
-    U.progress(b, x + 24, y + 52, w - 48, 0.68);
-    U.text(b, x + 24, y + 68, w - 48, 18, 'Storage 68% used', { size: 12, color: T.muted });
-    U.text(b, x + 24, y + 68, w - 48, 18, '6.8 / 10 GB', { size: 12, color: T.faint, align: 'right' });
-    U.text(b, x + 24, y + 106, w - 48, 20, 'Stepper', { size: 13, weight: 700, color: T.faint, tracking: 0.6 });
-    var steps = ['Account', 'Workspace', 'Invite team'];
-    var gap = (w - 96) / (steps.length - 1);
-    steps.forEach(function (s, i) {
-      var sx = x + 48 + i * gap;
-      if (i < steps.length - 1) {
-        U.rect(b, sx + 16, y + 149, gap - 32, 3, { fill: i === 0 ? T.primary : T.line, radius: 2, name: 'connector' });
-      }
-      var done = i === 0, current = i === 1;
-      U.ellipse(b, sx - 16, y + 134, 32, 32, {
-        fill: done ? T.primary : current ? T.white : T.lineSoft,
-        border: current ? T.primary : null, borderWidth: 2, name: 'step ' + (i + 1)
+    U.icon(b, x + 72, y + h - 200, 28, 'quote', T.white);
+    U.text(b, x + 72, y + h - 160, pw - 144, 60,
+      'We replaced four spreadsheets with one dashboard in an afternoon.', {
+        size: 15, color: T.white, leading: 1.6, valign: 'top'
       });
-      if (done) U.icon(b, sx - 8, y + 142, 16, 'check', T.white, { weight: 2.6 });
-      else U.text(b, sx - 16, y + 134, 32, 32, String(i + 1), {
-        size: 13, weight: 700, color: current ? T.primary : T.faint, align: 'center'
-      });
-      U.text(b, sx - 48, y + 174, 96, 18, s, {
-        size: 12, weight: current ? 600 : 500, color: current ? T.ink : T.muted, align: 'center'
-      });
-    });
+    U.avatar(b, x + 72, y + h - 84, 36, { initials: 'GK', bg: T.white, fg: T.primary });
+    U.text(b, x + 120, y + h - 84, 240, 20, 'Grace Kim', { size: 13, weight: 600, color: T.white });
+    U.text(b, x + 120, y + h - 64, 240, 18, 'Head of Finance, Globex', { size: 12, color: T.blushSoft });
+    var cw = 440, ch = 620;
+    K.loginForm(b, x + pw + (w - pw - cw) / 2, y + (h - ch) / 2, cw, ch);
   };
 
-  K.tooltipPopover = function (b, x, y, w) {
-    U.text(b, x + 24, y + 20, w - 48, 20, 'Tooltip', { size: 13, weight: 700, color: T.faint, tracking: 0.6 });
-    U.rect(b, x + 24, y + 48, 168, 34, { radius: T.R.sm, fill: T.ink, name: 'tooltip' });
-    U.text(b, x + 24, y + 48, 168, 34, 'Copy invite link', { size: 12, weight: 500, color: T.white, align: 'center' });
-    U.rect(b, x + 100, y + 78, 12, 12, { fill: T.ink, name: 'tooltip arrow' });
-    U.iconButton(b, x + 90, y + 96, 36, 'plus', {});
-    U.text(b, x + 240, y + 20, w - 264, 20, 'Popover', { size: 13, weight: 700, color: T.faint, tracking: 0.6 });
-    U.card(b, x + 240, y + 48, 224, 148, { name: 'popover' });
-    U.text(b, x + 256, y + 62, 192, 20, 'Share this report', { size: 14, weight: 700 });
-    U.text(b, x + 256, y + 84, 192, 36, 'Anyone with the link can view this dashboard.', { size: 12, color: T.muted, leading: 1.5, valign: 'top' });
-    U.rect(b, x + 256, y + 124, 192, 34, { radius: T.R.sm, fill: T.lineSoft, name: 'link box' });
-    U.text(b, x + 266, y + 124, 140, 34, 'nwind.io/r/8fj2', { size: 12, color: T.body });
-    U.text(b, x + 396, y + 124, 44, 34, 'Copy', { size: 12, weight: 600, color: T.primary, align: 'center' });
-    U.button(b, x + 256, y + 166, 'Done', { size: 'sm', width: 192 });
+  K.loginCentred = function (b, x, y, w, h) {
+    U.rect(b, x, y, w, h, { fill: T.canvas, name: 'screen background' });
+    var cw = Math.min(440, w - 48), ch = Math.min(620, h - 96);
+    K.loginForm(b, x + (w - cw) / 2, y + (h - ch) / 2 - 14, cw, ch);
+    U.text(b, x, y + h - 52, w, 20, 'Privacy   ·   Terms   ·   Support', { size: 12, color: T.faint, align: 'center' });
+  };
+
+  K.loginMobile = function (b, x, y, w, h) {
+    var cw = w - 48, cx = x + 24;
+    U.rect(b, x, y, w, h, { fill: T.surface, name: 'screen background' });
+    U.text(b, x + 20, y + 14, 60, 18, '9:41', { size: 12, weight: 600, color: T.ink });
+    U.icon(b, x + w - 44, y + 15, 16, 'zap', T.ink);
+    U.rect(b, cx, y + 60, 44, 44, { fill: T.primary, radius: T.R.lg, name: 'logo mark' });
+    U.text(b, cx, y + 60, 44, 44, 'N', { size: 20, weight: 700, color: T.white, align: 'center' });
+    U.text(b, cx, y + 124, cw, 34, 'Welcome back', { size: 26, weight: 700, tracking: -0.5, leading: 1.2 });
+    U.text(b, cx, y + 160, cw, 20, 'Sign in to your Northwind workspace', { size: 13, color: T.muted });
+    U.field(b, cx, y + 204, cw, { label: 'Email', placeholder: 'you@company.com', icon: 'mail' });
+    U.field(b, cx, y + 288, cw, { label: 'Password', value: '••••••••••', icon: 'lock', trailingIcon: 'eye' });
+    U.checkbox(b, cx, y + 374, 'Remember me', {});
+    U.text(b, cx, y + 374, cw, 20, 'Forgot?', { size: 13, weight: 600, color: T.primary, align: 'right' });
+    U.button(b, cx, y + 414, 'Sign in', { width: cw, size: 'lg' });
+    U.line(b, cx, y + 500, cw);
+    U.rect(b, cx + cw / 2 - 22, y + 490, 44, 20, { fill: T.surface, name: 'divider label bg' });
+    U.text(b, cx, y + 490, cw, 20, 'or', { size: 12, color: T.faint, align: 'center' });
+    U.button(b, cx, y + 528, 'Continue with Google', { width: cw, size: 'lg', variant: 'secondary', icon: 'globe' });
+    U.button(b, cx, y + 592, 'Continue with email link', { width: cw, size: 'lg', variant: 'secondary', icon: 'mail' });
+    U.text(b, cx, y + h - 96, cw, 20, 'No account?  Create one', { size: 13, color: T.muted, align: 'center' });
+    U.rect(b, x + (w - 140) / 2, y + h - 26, 140, 5, { radius: T.R.pill, fill: T.line, name: 'home indicator' });
   };
 
   K.kpiBasic = function (b, x, y, w, h) {
@@ -1331,41 +1327,6 @@
     U.button(b, mx + mw - 124, my + mh - 60, 'Delete', { variant: 'danger', width: 100 });
   };
 
-  K.alerts = function (b, x, y, w) {
-    var kinds = [
-      ['info', T.infoSoft, T.info, 'Scheduled maintenance', 'Northwind will be read only on Sunday 02:00–03:00 UTC.'],
-      ['checkCircle', T.successSoft, T.success, 'Payment received', 'Invoice #2481 was paid. A receipt is on its way to your inbox.'],
-      ['alert', T.warnSoft, T.warn, 'Usage at 92%', 'You are close to your monthly event limit. Consider upgrading.'],
-      ['x', T.dangerSoft, T.danger, 'Sync failed', 'We could not reach the Postgres source. Check credentials and retry.']
-    ];
-    kinds.forEach(function (k, i) {
-      var ay = y + 20 + i * 84;
-      U.rect(b, x + 20, ay, w - 40, 72, { radius: T.R.md, fill: k[1], name: 'alert ' + k[0] });
-      U.rect(b, x + 20, ay, 4, 72, { fill: k[2], name: 'accent' });
-      U.icon(b, x + 40, ay + 16, 20, k[0], k[2]);
-      U.text(b, x + 72, ay + 14, w - 140, 20, k[3], { size: 14, weight: 700, color: T.ink });
-      U.text(b, x + 72, ay + 34, w - 140, 36, k[4], { size: 12, color: T.body, leading: 1.5, valign: 'top' });
-      U.icon(b, x + w - 48, ay + 16, 16, 'x', T.muted);
-    });
-  };
-
-  K.toasts = function (b, x, y, w) {
-    var toasts = [
-      ['checkCircle', T.success, 'Report exported', 'revenue-q1.csv is ready to download.'],
-      ['info', T.info, 'Invite sent', 'grace@globex.com will get access shortly.'],
-      ['alert', T.danger, 'Upload failed', 'File exceeds the 10 MB limit.']
-    ];
-    toasts.forEach(function (t, i) {
-      var ty = y + 20 + i * 92;
-      U.card(b, x + 20, ty, w - 40, 76, { radius: T.R.md, name: 'toast' });
-      U.rect(b, x + 20, ty, w - 40, 3, { fill: t[1], radius: 2, name: 'timer bar' });
-      U.icon(b, x + 40, ty + 20, 20, t[0], t[1]);
-      U.text(b, x + 72, ty + 16, w - 140, 20, t[2], { size: 13, weight: 700 });
-      U.text(b, x + 72, ty + 36, w - 140, 34, t[3], { size: 12, color: T.muted, leading: 1.5, valign: 'top' });
-      U.icon(b, x + w - 48, ty + 20, 16, 'x', T.faint);
-    });
-  };
-
   K.commandPalette = function (b, x, y, w, h) {
     U.rect(b, x, y, w, h, { fill: T.ink, opacity: 0.3, name: 'scrim' });
     var pw = w - 60, px = x + 30, py = y + 28, ph = h - 56;
@@ -1412,7 +1373,7 @@
 
   K.landingTemplate = function (b, x, y, w, h) {
     U.rect(b, x, y, w, h, { fill: T.surface, name: 'page background' });
-    K.headerDesktop(b, x, y, w, 72);
+    K.headerDesktop(b, x, y, w, 72, { brand: true });
     K.heroSplit(b, x, y + 72, w, 560);
     K.featureGrid(b, x, y + 632, w, 380);
     var py = y + 1052;
@@ -1427,12 +1388,999 @@
     K.footer(b, x, y + 1940, w, 300);
   };
 
+  /* ----------------------------------------------------------------- atoms */
+
+  /* Every atom draws a single component that fills its own board, so each one
+   * can be restyled and regrouped on its own instead of living inside a sheet. */
+
+  function ext(base, extra) {
+    var o = {}, k;
+    base = base || {};
+    extra = extra || {};
+    for (k in base) if (Object.prototype.hasOwnProperty.call(base, k)) o[k] = base[k];
+    for (k in extra) if (Object.prototype.hasOwnProperty.call(extra, k)) o[k] = extra[k];
+    return o;
+  }
+
+  var A = {};
+
+  A.card = function (o) {
+    return function (b, x, y, w, h) { U.card(b, x, y, w, h, o || {}); };
+  };
+
+  A.image = function (o) {
+    return function (b, x, y, w, h) { U.imageBox(b, x, y, w, h, o || {}); };
+  };
+
+  A.divider = function (vertical) {
+    return function (b, x, y, w, h) {
+      if (vertical) U.vline(b, x + (w - 1) / 2, y, h);
+      else U.line(b, x, y + (h - 1) / 2, w);
+    };
+  };
+
+  A.icon = function (name, o) {
+    o = o || {};
+    return function (b, x, y, w, h) {
+      var s = o.size || Math.min(w, h);
+      U.icon(b, x + (w - s) / 2, y + (h - s) / 2, s, name, o.color || T.body);
+    };
+  };
+
+  A.button = function (label, o) {
+    return function (b, x, y, w, h) { U.button(b, x, y, label, ext(o, { width: w, height: h })); };
+  };
+
+  A.iconButton = function (name, o) {
+    return function (b, x, y, w, h) { U.iconButton(b, x, y, Math.min(w, h), name, o || {}); };
+  };
+
+  A.pill = function (label, o) {
+    return function (b, x, y, w, h) { U.pill(b, x, y, label, ext(o, { width: w, height: h })); };
+  };
+
+  A.tag = function (label, o) {
+    return function (b, x, y, w, h) {
+      U.pill(b, x, y, label, ext(o, { width: w, height: h, align: 'left', padX: 12 }));
+      U.icon(b, x + w - 22, y + (h - 14) / 2, 14, 'x', T.muted);
+    };
+  };
+
+  A.avatar = function (o) {
+    return function (b, x, y, w, h) { U.avatar(b, x, y, Math.min(w, h), o || {}); };
+  };
+
+  A.avatarPresence = function (o) {
+    return function (b, x, y, w, h) {
+      var s = Math.min(w, h) - 8;
+      U.avatar(b, x, y, s, o || {});
+      U.ellipse(b, x + s - 10, y + s - 10, 12, 12, { fill: T.success, border: T.white, borderWidth: 2, name: 'presence' });
+    };
+  };
+
+  A.avatarStack = function (b, x, y, w, h) {
+    ['AB', 'CD', 'EF'].forEach(function (t, i) {
+      U.avatar(b, x + i * 26, y, h, { initials: t, tone: i + 1, ring: true });
+    });
+  };
+
+  A.avatarOverflow = function (b, x, y, w, h) {
+    var s = Math.min(w, h);
+    U.ellipse(b, x, y, s, s, { fill: T.lineSoft, border: T.white, borderWidth: 2, name: 'overflow' });
+    U.text(b, x, y, s, s, '+8', { size: Math.round(s * 0.33), weight: 700, color: T.muted, align: 'center' });
+  };
+
+  A.field = function (o) {
+    return function (b, x, y, w) { U.field(b, x + 4, y + 4, w - 8, o || {}); };
+  };
+
+  A.checkbox = function (state, label) {
+    return function (b, x, y, w, h) {
+      U.checkbox(b, x, y + (h - 20) / 2, label, { state: state, width: Math.max(20, w - 32) });
+    };
+  };
+
+  A.radio = function (state, label) {
+    return function (b, x, y, w, h) {
+      U.radio(b, x, y + (h - 20) / 2, label, { state: state, width: Math.max(20, w - 32) });
+    };
+  };
+
+  A.toggle = function (on, label) {
+    return function (b, x, y, w, h) {
+      U.toggle(b, x, y + (h - 24) / 2, { on: on, label: label, width: Math.max(20, w - 56) });
+    };
+  };
+
+  A.slider = function (b, x, y, w, h) {
+    var pct = 0.62;
+    U.rect(b, x, y + 18, w, 6, { radius: T.R.pill, fill: T.lineSoft, name: 'slider track' });
+    U.rect(b, x, y + 18, w * pct, 6, { radius: T.R.pill, fill: T.primary, name: 'slider fill' });
+    U.ellipse(b, x + w * pct - 11, y + 10, 22, 22, { fill: T.white, border: T.primary, borderWidth: 2, name: 'slider knob' });
+    U.text(b, x, y + h - 20, w, 18, '$0', { size: 12, color: T.muted });
+    U.text(b, x, y + h - 20, w, 18, '$620 / mo', { size: 12, weight: 600, color: T.ink, align: 'center' });
+    U.text(b, x, y + h - 20, w, 18, '$1,000', { size: 12, color: T.muted, align: 'right' });
+  };
+
+  A.progress = function (pct) {
+    return function (b, x, y, w, h) { U.progress(b, x, y, w, pct, { height: h }); };
+  };
+
+  A.progressLabelled = function (b, x, y, w, h) {
+    U.progress(b, x, y, w, 0.68);
+    U.text(b, x, y + h - 18, w, 18, 'Storage 68% used', { size: 12, color: T.muted });
+    U.text(b, x, y + h - 18, w, 18, '6.8 / 10 GB', { size: 12, color: T.faint, align: 'right' });
+  };
+
+  A.stepper = function (b, x, y, w, h) {
+    var steps = ['Account', 'Workspace', 'Invite team'];
+    var gap = (w - 96) / (steps.length - 1);
+    steps.forEach(function (s, i) {
+      var sx = x + 48 + i * gap;
+      if (i < steps.length - 1) {
+        U.rect(b, sx + 16, y + 23, gap - 32, 3, { fill: i === 0 ? T.primary : T.line, radius: 2, name: 'connector' });
+      }
+      var done = i === 0, current = i === 1;
+      U.ellipse(b, sx - 16, y + 8, 32, 32, {
+        fill: done ? T.primary : current ? T.white : T.lineSoft,
+        border: current ? T.primary : null, borderWidth: 2, name: 'step ' + (i + 1)
+      });
+      if (done) U.icon(b, sx - 8, y + 16, 16, 'check', T.white, { weight: 2.6 });
+      else U.text(b, sx - 16, y + 8, 32, 32, String(i + 1), {
+        size: 13, weight: 700, color: current ? T.primary : T.faint, align: 'center'
+      });
+      U.text(b, sx - 48, y + h - 18, 96, 18, s, {
+        size: 12, weight: current ? 600 : 500, color: current ? T.ink : T.muted, align: 'center'
+      });
+    });
+  };
+
+  A.tooltip = function (b, x, y, w, h) {
+    U.rect(b, x, y, w, h - 12, { radius: T.R.sm, fill: T.ink, name: 'tooltip' });
+    U.text(b, x, y, w, h - 12, 'Copy invite link', { size: 12, weight: 500, color: T.white, align: 'center' });
+    U.rect(b, x + (w - 12) / 2, y + h - 18, 12, 12, { fill: T.ink, name: 'tooltip arrow' });
+  };
+
+  A.popover = function (b, x, y, w, h) {
+    U.card(b, x, y, w, h, { name: 'popover' });
+    U.text(b, x + 16, y + 14, w - 32, 20, 'Share this report', { size: 14, weight: 700 });
+    U.text(b, x + 16, y + 40, w - 32, 36, 'Anyone with the link can view this dashboard.', { size: 12, color: T.muted, leading: 1.5, valign: 'top' });
+    U.rect(b, x + 16, y + 84, w - 32, 34, { radius: T.R.sm, fill: T.lineSoft, name: 'link box' });
+    U.text(b, x + 26, y + 84, w - 100, 34, 'nwind.io/r/8fj2', { size: 12, color: T.body });
+    U.text(b, x + w - 70, y + 84, 54, 34, 'Copy', { size: 12, weight: 600, color: T.primary, align: 'center' });
+    U.button(b, x + 16, y + 130, 'Done', { size: 'sm', width: w - 32 });
+  };
+
+  A.alert = function (icon, bg, accent, title, body) {
+    return function (b, x, y, w, h) {
+      U.rect(b, x, y, w, h, { radius: T.R.md, fill: bg, name: 'alert ' + icon });
+      U.rect(b, x, y, 4, h, { fill: accent, name: 'accent' });
+      U.icon(b, x + 20, y + 16, 20, icon, accent);
+      U.text(b, x + 52, y + 14, w - 100, 20, title, { size: 14, weight: 700, color: T.ink });
+      U.text(b, x + 52, y + 34, w - 100, 36, body, { size: 12, color: T.body, leading: 1.5, valign: 'top' });
+      U.icon(b, x + w - 28, y + 16, 16, 'x', T.muted);
+    };
+  };
+
+  A.toast = function (icon, accent, title, body) {
+    return function (b, x, y, w, h) {
+      U.card(b, x, y, w, h, { radius: T.R.md, name: 'toast' });
+      U.rect(b, x, y, w, 3, { fill: accent, radius: 2, name: 'timer bar' });
+      U.icon(b, x + 20, y + 20, 20, icon, accent);
+      U.text(b, x + 52, y + 16, w - 100, 20, title, { size: 13, weight: 700 });
+      U.text(b, x + 52, y + 36, w - 100, 34, body, { size: 12, color: T.muted, leading: 1.5, valign: 'top' });
+      U.icon(b, x + w - 28, y + 20, 16, 'x', T.faint);
+    };
+  };
+
+  /* One row of a menu, drawn on its own so a nav can be assembled by stacking
+   * items and swapping the icon, instead of editing one baked in list. */
+  A.menuItem = function (label, icon, o) {
+    o = o || {};
+    return function (b, x, y, w, h) {
+      var state = o.state || 'default';
+      var off = state === 'disabled';
+      var on = state === 'active';
+      if (on) U.rect(b, x, y, w, h, { radius: T.R.md, fill: T.primarySoft, name: 'menu item/active' });
+      else if (state === 'hover') U.rect(b, x, y, w, h, { radius: T.R.md, fill: T.lineSoft, name: 'menu item/hover' });
+      if (on && o.bar) U.rect(b, x, y + (h - 20) / 2, 3, 20, { radius: 2, fill: T.primary, name: 'active bar' });
+      var fg = off ? T.faint : on ? T.primary : T.body;
+      var tx = x + 12 + (o.indent ? 24 : 0);
+      if (icon) {
+        U.icon(b, tx, y + (h - 18) / 2, 18, icon, fg);
+        tx += 30;
+      }
+      var tail = 12 + (o.badge ? 40 : 0) + (o.chevron ? 26 : 0);
+      U.text(b, tx, y, Math.max(20, w - (tx - x) - tail), h, label, {
+        size: 14, weight: on ? 600 : 500, color: fg
+      });
+      if (o.badge) {
+        U.pill(b, x + w - (o.chevron ? 64 : 12) - 32, y + (h - 20) / 2, o.badge, {
+          bg: on ? T.primary : T.line, fg: on ? T.white : T.body, width: 32, height: 20, size: 11
+        });
+      }
+      if (o.chevron) U.icon(b, x + w - 30, y + (h - 18) / 2, 18, o.chevron, fg);
+    };
+  };
+
+  /* icon only rail item, for a collapsed sidebar */
+  A.menuRailItem = function (icon, o) {
+    o = o || {};
+    return function (b, x, y, w, h) {
+      if (o.state === 'active') U.rect(b, x, y, w, h, { radius: T.R.md, fill: T.primarySoft, name: 'rail item/active' });
+      U.icon(b, x + (w - 20) / 2, y + (h - 20) / 2, 20, icon, o.state === 'active' ? T.primary : T.body);
+    };
+  };
+
+  A.menuLabel = function (label) {
+    return function (b, x, y, w, h) {
+      U.text(b, x + 12, y, w - 24, h, label.toUpperCase(), {
+        size: 11, weight: 700, color: T.faint, tracking: 1.2
+      });
+    };
+  };
+
+  /* an empty slot, so the pattern for adding one more item is part of the kit */
+  A.menuAddItem = function (label) {
+    return function (b, x, y, w, h) {
+      U.rect(b, x, y, w, h, {
+        radius: T.R.md, fill: 'none', border: T.line, borderStyle: 'dashed', name: 'menu item/add'
+      });
+      U.icon(b, x + 12, y + (h - 18) / 2, 18, 'plus', T.muted);
+      U.text(b, x + 42, y, w - 54, h, label, { size: 14, weight: 500, color: T.muted });
+    };
+  };
+
+  /* a row inside a dropdown or context menu */
+  A.menuOption = function (label, o) {
+    o = o || {};
+    return function (b, x, y, w, h) {
+      var state = o.state || 'default';
+      var danger = state === 'danger';
+      var off = state === 'disabled';
+      if (state === 'selected') U.rect(b, x, y, w, h, { radius: T.R.sm, fill: T.primarySoft, name: 'option/selected' });
+      else if (state === 'hover') U.rect(b, x, y, w, h, { radius: T.R.sm, fill: T.lineSoft, name: 'option/hover' });
+      else if (danger) U.rect(b, x, y, w, h, { radius: T.R.sm, fill: T.dangerSoft, name: 'option/danger' });
+      var fg = off ? T.faint : danger ? T.danger : state === 'selected' ? T.primary : T.body;
+      var tx = x + 10;
+      if (o.icon) {
+        U.icon(b, tx, y + (h - 16) / 2, 16, o.icon, fg);
+        tx += 26;
+      }
+      var tail = 10 + (o.shortcut ? 56 : 0) + (state === 'selected' ? 24 : 0);
+      U.text(b, tx, y, Math.max(20, w - (tx - x) - tail), h, label, {
+        size: 14, weight: state === 'selected' ? 600 : 400, color: fg
+      });
+      if (o.shortcut) U.text(b, x + w - 66, y, 56, h, o.shortcut, { size: 12, color: T.faint, align: 'right' });
+      if (state === 'selected') U.icon(b, x + w - 26, y + (h - 16) / 2, 16, 'check', T.primary);
+    };
+  };
+
+  /* a link in a horizontal header nav */
+  A.navLink = function (label, o) {
+    o = o || {};
+    return function (b, x, y, w, h) {
+      var on = o.state === 'active';
+      U.text(b, x, y, w, h - 4, label, {
+        size: 14, weight: on ? 600 : 500, color: o.state === 'disabled' ? T.faint : on ? T.ink : T.body, align: 'center'
+      });
+      if (on) U.rect(b, x + 8, y + h - 3, w - 16, 3, { radius: 2, fill: T.primary, name: 'active underline' });
+    };
+  };
+
+  /* An empty page shell: fixed width at a breakpoint, auto growing height.
+   * Drop sections in and the board stretches, so a long scrolling page fits. */
+  A.canvas = function (o) {
+    o = o || {};
+    return function (b) {
+      U.autoHeight(b, o);
+    };
+  };
+
+  /* A canvas locked to a device screen: fixed width and height, contents
+   * centred, so a single screen design like a login never scrolls. */
+  A.screen = function (o) {
+    o = o || {};
+    return function (b) {
+      U.autoHeight(b, {
+        grow: false,
+        alignItems: o.alignItems || 'center',
+        justifyContent: o.justifyContent || 'center',
+        gap: o.gap == null ? 0 : o.gap,
+        padX: o.padX == null ? 0 : o.padX,
+        padY: o.padY == null ? 0 : o.padY
+      });
+    };
+  };
+
+  /* column guide, to line component widths up on a page shell */
+  A.columnGrid = function (cols, gutter, margin) {
+    return function (b, x, y, w, h) {
+      var inner = w - margin * 2;
+      var cw = (inner - gutter * (cols - 1)) / cols;
+      for (var i = 0; i < cols; i += 1) {
+        U.rect(b, x + margin + i * (cw + gutter), y, cw, h, {
+          fill: T.rose, opacity: 0.12, name: 'column ' + (i + 1)
+        });
+      }
+      U.text(b, x + margin, y + h - 26, inner, 18,
+        cols + ' columns · ' + Math.round(cw) + 'px · ' + gutter + 'px gutter · ' + margin + 'px margin',
+        { size: 11, color: T.muted });
+    };
+  };
+
+  /* a viewport corner with the toast stack pinned bottom right, newest on top */
+  A.toastStack = function (b, x, y, w, h) {
+    var tw = 360, th = 76, gap = 12, pad = 24;
+    var stack = [
+      ['x', T.danger, 'Sync failed', 'We could not reach the Postgres source. Retry.'],
+      ['alert', T.warn, 'Usage at 92%', 'You are close to your monthly event limit.'],
+      ['checkCircle', T.success, 'Report exported', 'revenue-q1.csv is ready to download.']
+    ];
+    U.rect(b, x, y, w, h, { fill: T.canvas, name: 'viewport' });
+    U.text(b, x + pad, y + pad, w - pad * 2, 18, 'Toast region, bottom right', { size: 12, color: T.faint });
+    stack.forEach(function (t, i) {
+      var ty = y + h - pad - (stack.length - i) * th - (stack.length - 1 - i) * gap;
+      A.toast(t[0], t[1], t[2], t[3])(b, x + w - pad - tw, ty, tw, th);
+    });
+  };
+
+  A.sparkline = function (b, x, y, w, h) {
+    U.polyline(b, x, y, w, h, [12, 18, 14, 22, 19, 27, 24, 32], { area: true });
+  };
+
+  A.barGroup = function (b, x, y, w, h) {
+    U.bars(b, x, y, w, h, [42, 58, 36, 71, 49, 64], { highlight: 3 });
+  };
+
+  A.swatch = function (label, color) {
+    return function (b, x, y, w, h) {
+      U.rect(b, x, y, w, h - 34, { fill: color, radius: T.R.md, border: T.line, name: 'swatch/' + label });
+      U.text(b, x, y + h - 30, w, 16, label, { size: 11, weight: 600, color: T.body });
+      U.text(b, x, y + h - 14, w, 14, color, { size: 10, color: T.faint });
+    };
+  };
+
+  /* a bare text style, so headings and body copy are components too */
+  A.textStyle = function (sample, size, weight, color) {
+    return function (b, x, y, w, h) {
+      U.text(b, x, y, w, h, sample, {
+        size: size, weight: weight, color: color || T.ink, tracking: size > 24 ? -0.8 : 0
+      });
+    };
+  };
+
+  A.textarea = function (o) {
+    o = o || {};
+    return function (b, x, y, w, h) {
+      var state = o.state || 'default';
+      var accent = U.stateColor(state);
+      var boxY = y + 26;
+      var boxH = h - 26 - (o.helper === false ? 0 : 26);
+      U.text(b, x, y, w, 18, o.label || 'Description', { size: 13, weight: 600, color: T.body });
+      U.rect(b, x, boxY, w, boxH, {
+        radius: T.R.md,
+        fill: state === 'disabled' ? T.lineSoft : T.surface,
+        border: accent || T.line,
+        borderWidth: accent ? 1.5 : 1,
+        name: 'textarea/' + state
+      });
+      U.text(b, x + 14, boxY + 12, w - 28, boxH - 40, o.value ||
+        'Multi line text box for longer form content. Placeholder copy shows the expected tone and length.',
+        { size: 14, color: o.value ? T.ink : T.faint, valign: 'top', leading: 1.5 });
+      U.rect(b, x + w - 20, boxY + boxH - 20, 12, 12, { fill: 'none', border: T.line, radius: 2, name: 'resize handle' });
+      if (o.helper !== false) {
+        U.text(b, x, y + h - 18, w - 90, 16, o.helper || 'Markdown supported', { size: 12, color: accent || T.muted });
+        U.text(b, x + w - 90, y + h - 18, 90, 16, o.counter || '128 / 500', { size: 12, color: T.faint, align: 'right' });
+      }
+    };
+  };
+
+  A.select = function (o) {
+    o = o || {};
+    return function (b, x, y, w, h) {
+      var state = o.state || 'default';
+      var accent = U.stateColor(state);
+      var boxY = y + 26;
+      var boxH = 44;
+      U.text(b, x, y, w, 18, o.label || 'Country', { size: 13, weight: 600, color: T.body });
+      U.rect(b, x, boxY, w, boxH, {
+        radius: T.R.md,
+        fill: state === 'disabled' ? T.lineSoft : T.surface,
+        border: accent || T.line,
+        borderWidth: accent ? 1.5 : 1,
+        name: 'select/' + state
+      });
+      U.text(b, x + 14, boxY, w - 56, boxH, o.value || 'Select a country',
+        { size: 14, color: o.value ? T.ink : T.faint });
+      U.icon(b, x + w - 34, boxY + 13, 18, 'chevronDown', accent || T.muted);
+      if (o.helper) U.text(b, x, boxY + boxH + 6, w, 16, o.helper, { size: 12, color: accent || T.muted });
+    };
+  };
+
+  A.choiceError = function (label, helper) {
+    return function (b, x, y, w, h) {
+      U.rect(b, x, y, 20, 20, { radius: T.R.sm, fill: T.surface, border: T.danger, borderWidth: 1.5, name: 'checkbox/error' });
+      U.text(b, x + 32, y, Math.max(20, w - 32), 20, label, { size: 14, color: T.body });
+      U.text(b, x, y + 26, w, 16, helper, { size: 12, color: T.danger });
+    };
+  };
+
+  /* --------------------------------------------------------------- finance */
+
+  /* Sample personal finance data. One shape of truth for every chart below, so
+   * the donut, the list and the year view always tell the same story. */
+  var SPEND = [
+    { name: 'Rent', icon: 'home', amount: 1450, color: T.primary, soft: T.primarySoft },
+    { name: 'Groceries', icon: 'cart', amount: 620, color: T.orchid, soft: T.orchidSoft },
+    { name: 'Travel', icon: 'globe', amount: 310, color: T.rose, soft: T.roseSoft },
+    { name: 'Utilities', icon: 'zap', amount: 240, color: T.info, soft: T.infoSoft },
+    { name: 'Entertainment', icon: 'play', amount: 180, color: T.success, soft: T.successSoft },
+    { name: 'Others', icon: 'more', amount: 145, color: T.warn, soft: T.warnSoft },
+    { name: 'Subscriptions', icon: 'card', amount: 96, color: T.blush, soft: T.blushSoft }
+  ];
+  var SPEND_TOTAL = SPEND.reduce(function (s, c) { return s + c.amount; }, 0);
+  var MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  var YEAR = [2680, 2410, 3041, 2890, 3120, 2760, 3380, 2950, 2610, 3240, 3410, 3330];
+  var YEAR_TOTAL = YEAR.reduce(function (s, v) { return s + v; }, 0);
+  var DAILY = [42, 128, 18, 0, 96, 240, 64, 32, 18, 210, 0, 74, 46, 152, 88,
+    26, 0, 340, 62, 18, 44, 96, 130, 0, 58, 22, 184, 70, 36, 92, 48];
+
+  /* a month split by category, with a repeatable wobble so columns differ */
+  function monthSplit(monthIndex) {
+    var weights = SPEND.map(function (c, j) {
+      return (c.amount / SPEND_TOTAL) * (1 + 0.22 * Math.sin(monthIndex + j * 1.7));
+    });
+    var sum = weights.reduce(function (s, v) { return s + v; }, 0);
+    return SPEND.map(function (c, j) {
+      return { name: c.name, color: c.color, value: (weights[j] / sum) * YEAR[monthIndex] };
+    });
+  }
+
+  A.categoryRow = function (cat, o) {
+    o = o || {};
+    return function (b, x, y, w, h) {
+      var pctv = U.pct(cat.amount, SPEND_TOTAL);
+      U.rect(b, x, y, 36, 36, { radius: T.R.md, fill: cat.soft, name: 'category chip' });
+      U.icon(b, x + 9, y + 9, 18, cat.icon, cat.color);
+      U.text(b, x + 48, y, w - 160, 20, cat.name, { size: 14, weight: 600, color: T.ink });
+      U.text(b, x + 48, y + 20, w - 160, 16, pctv + '% of spend', { size: 12, color: T.muted });
+      U.text(b, x + w - 100, y, 100, 20, U.money(cat.amount), { size: 14, weight: 700, color: T.ink, align: 'right' });
+      if (o.bar !== false) {
+        U.rect(b, x + w - 100, y + 26, 100, 6, { radius: T.R.pill, fill: T.lineSoft, name: 'share track' });
+        U.rect(b, x + w - 100, y + 26, Math.max(6, pctv), 6, { radius: T.R.pill, fill: cat.color, name: 'share fill' });
+      }
+    };
+  };
+
+  A.categoryCard = function (cat, delta) {
+    return function (b, x, y, w, h) {
+      U.card(b, x, y, w, h, { name: 'category card' });
+      U.rect(b, x + 16, y + 16, 36, 36, { radius: T.R.md, fill: cat.soft, name: 'category chip' });
+      U.icon(b, x + 25, y + 25, 18, cat.icon, cat.color);
+      U.text(b, x + 16, y + 62, w - 32, 18, cat.name, { size: 13, weight: 500, color: T.muted });
+      U.text(b, x + 16, y + 82, w - 32, 32, U.money(cat.amount), { size: 24, weight: 700, color: T.ink, tracking: -0.6 });
+      var up = delta >= 0;
+      U.pill(b, x + 16, y + h - 38, (up ? '+' : '') + delta + '%', {
+        bg: up ? T.dangerSoft : T.successSoft, fg: up ? T.danger : T.success,
+        height: 22, size: 11, icon: up ? 'trendUp' : 'trendDown', padX: 7
+      });
+      U.text(b, x + 92, y + h - 38, w - 108, 22, 'vs last month', { size: 11, color: T.faint });
+    };
+  };
+
+  A.categoryList = function (b, x, y, w, h) {
+    U.card(b, x, y, w, h, { name: 'spend by category' });
+    U.text(b, x + 20, y + 18, w - 40, 22, 'Spend by category', { size: 15, weight: 700 });
+    U.text(b, x + 20, y + 40, w - 40, 18, 'March 2026 · ' + U.money(SPEND_TOTAL) + ' total', { size: 12, color: T.muted });
+    SPEND.forEach(function (c, i) {
+      A.categoryRow(c)(b, x + 20, y + 74 + i * 46, w - 40, 36);
+      if (i < SPEND.length - 1) U.line(b, x + 20, y + 74 + i * 46 + 42, w - 40, T.lineSoft);
+    });
+  };
+
+  A.spendDonut = function (o) {
+    o = o || {};
+    return function (b, x, y, w, h) {
+      var size = Math.min(w, o.legend ? h - 20 : h) - 8;
+      var dx = x + (o.legend ? 8 : (w - size) / 2);
+      var dy = y + (h - size) / 2;
+      U.donut(b, dx, dy, size, SPEND.map(function (c) {
+        return { value: c.amount, color: c.color };
+      }), { name: 'chart/spend donut' });
+      U.text(b, dx, dy + size / 2 - 26, size, 20, 'March 2026', { size: 11, color: T.faint, align: 'center' });
+      U.text(b, dx, dy + size / 2 - 6, size, 30, U.money(SPEND_TOTAL), {
+        size: 22, weight: 700, color: T.ink, align: 'center', tracking: -0.5
+      });
+      U.text(b, dx, dy + size / 2 + 24, size, 18, 'total spend', { size: 11, color: T.muted, align: 'center' });
+      if (o.legend) {
+        var lx = dx + size + 24;
+        SPEND.forEach(function (c, i) {
+          var ly = y + 20 + i * 30;
+          U.ellipse(b, lx, ly + 5, 10, 10, { fill: c.color, name: 'legend dot' });
+          U.text(b, lx + 18, ly, w - (lx - x) - 90, 20, c.name, { size: 13, color: T.body });
+          U.text(b, x + w - 90, ly, 70, 20, U.money(c.amount), { size: 13, weight: 600, color: T.ink, align: 'right' });
+        });
+      }
+    };
+  };
+
+  A.spendStack = function (b, x, y, w, h) {
+    U.text(b, x, y, w - 120, 20, 'March 2026', { size: 13, weight: 600, color: T.body });
+    U.text(b, x + w - 120, y, 120, 20, U.money(SPEND_TOTAL), { size: 13, weight: 700, align: 'right' });
+    U.stackedBar(b, x, y + 28, w, 20, SPEND.map(function (c) {
+      return { name: c.name, value: c.amount, color: c.color };
+    }), { radius: 0 });
+    U.legend(b, x, y + 56, w, SPEND);
+  };
+
+  A.budgetBar = function (cat, budget, o) {
+    o = o || {};
+    return function (b, x, y, w, h) {
+      var pctv = cat.amount / budget;
+      var over = pctv > 1;
+      var near = !over && pctv >= 0.85;
+      var tone = over ? T.danger : near ? T.warn : cat.color;
+      U.icon(b, x, y + 2, 18, cat.icon, tone);
+      U.text(b, x + 28, y, w - 160, 20, cat.name, { size: 14, weight: 600, color: T.ink });
+      U.text(b, x + w - 150, y, 150, 20, U.money(cat.amount) + ' of ' + U.money(budget), {
+        size: 13, weight: 600, color: tone, align: 'right'
+      });
+      U.rect(b, x, y + 28, w, 8, { radius: T.R.pill, fill: T.lineSoft, name: 'budget track' });
+      U.rect(b, x, y + 28, Math.max(8, Math.min(1, pctv) * w), 8, { radius: T.R.pill, fill: tone, name: 'budget fill' });
+      U.text(b, x, y + 42, w, 16, over
+        ? U.money(cat.amount - budget) + ' over budget'
+        : U.money(budget - cat.amount) + ' left · ' + Math.round(pctv * 100) + '% used',
+        { size: 11, color: over ? T.danger : T.muted });
+    };
+  };
+
+  A.monthTotal = function (b, x, y, w, h) {
+    U.card(b, x, y, w, h, { name: 'month total' });
+    U.text(b, x + 20, y + 18, w - 40, 18, 'Spent in March', { size: 13, weight: 500, color: T.muted });
+    U.text(b, x + 20, y + 40, w - 40, 40, U.money(SPEND_TOTAL), { size: 30, weight: 700, tracking: -0.8 });
+    U.pill(b, x + 20, y + 86, '+8.4%', { bg: T.dangerSoft, fg: T.danger, height: 24, icon: 'trendUp', padX: 8 });
+    U.text(b, x + 104, y + 86, w - 124, 24, 'vs February', { size: 12, color: T.faint });
+    U.progress(b, x + 20, y + h - 26, w - 40, SPEND_TOTAL / 3400);
+    U.text(b, x + 20, y + h - 18, w - 40, 16, U.money(3400 - SPEND_TOTAL) + ' left of ' + U.money(3400) + ' budget',
+      { size: 11, color: T.muted });
+  };
+
+  A.cashflow = function (b, x, y, w, h) {
+    U.card(b, x, y, w, h, { name: 'cash flow' });
+    U.text(b, x + 20, y + 18, w - 40, 22, 'March cash flow', { size: 15, weight: 700 });
+    var rows = [['Income', 5200, T.success], ['Spent', SPEND_TOTAL, T.danger], ['Saved', 5200 - SPEND_TOTAL, T.primary]];
+    var max = 5200;
+    rows.forEach(function (r, i) {
+      var ry = y + 56 + i * 46;
+      U.text(b, x + 20, ry, 90, 18, r[0], { size: 13, color: T.body });
+      U.text(b, x + w - 110, ry, 90, 18, U.money(r[1]), { size: 13, weight: 700, align: 'right' });
+      U.rect(b, x + 20, ry + 22, w - 40, 8, { radius: T.R.pill, fill: T.lineSoft, name: 'track' });
+      U.rect(b, x + 20, ry + 22, Math.max(8, (r[1] / max) * (w - 40)), 8, { radius: T.R.pill, fill: r[2], name: 'fill' });
+    });
+    U.text(b, x + 20, y + h - 30, w - 40, 18, 'Savings rate ' + U.pct(5200 - SPEND_TOTAL, 5200) + '%',
+      { size: 12, weight: 600, color: T.success });
+  };
+
+  A.dailySpend = function (b, x, y, w, h) {
+    U.card(b, x, y, w, h, { name: 'daily spend' });
+    U.text(b, x + 20, y + 18, w - 40, 22, 'Daily spend', { size: 15, weight: 700 });
+    U.text(b, x + 20, y + 40, w - 40, 18, 'March 2026 · busiest day ' + U.money(Math.max.apply(null, DAILY)),
+      { size: 12, color: T.muted });
+    U.bars(b, x + 20, y + 76, w - 40, h - 130, DAILY, { gap: 3, color: T.primarySoft, highlight: 17, highlightColor: T.primary });
+    ['1', '8', '15', '22', '31'].forEach(function (d, i) {
+      U.text(b, x + 20 + i * ((w - 60) / 4), y + h - 44, 40, 16, d, { size: 11, color: T.faint });
+    });
+  };
+
+  A.yearBars = function (b, x, y, w, h) {
+    U.card(b, x, y, w, h, { name: 'year spend' });
+    U.text(b, x + 20, y + 18, w - 40, 22, 'Spend across 2026', { size: 15, weight: 700 });
+    U.text(b, x + 20, y + 40, w - 40, 18,
+      U.money(YEAR_TOTAL) + ' total · ' + U.money(YEAR_TOTAL / 12) + ' average per month', { size: 12, color: T.muted });
+    var cw = w - 40, ch = h - 130, by = y + 76;
+    var max = Math.max.apply(null, YEAR);
+    var avgY = by + ch - (YEAR_TOTAL / 12 / max) * ch;
+    U.bars(b, x + 20, by, cw, ch, YEAR, { gap: 12, color: T.primarySoft, highlight: 10, highlightColor: T.primary });
+    U.rect(b, x + 20, avgY, cw, 1.5, { fill: T.rose, name: 'average line' });
+    U.text(b, x + w - 90, avgY - 18, 70, 16, 'avg', { size: 11, weight: 600, color: T.rose, align: 'right' });
+    MONTHS.forEach(function (m, i) {
+      U.text(b, x + 20 + i * (cw / 12), y + h - 44, cw / 12, 16, m, { size: 11, color: T.faint, align: 'center' });
+    });
+  };
+
+  A.yearStacked = function (b, x, y, w, h) {
+    U.card(b, x, y, w, h, { name: 'year spend by category' });
+    U.text(b, x + 20, y + 18, w - 40, 22, 'Category mix by month', { size: 15, weight: 700 });
+    var cw = w - 40, ch = h - 150, by = y + 66;
+    var max = Math.max.apply(null, YEAR);
+    var slot = cw / 12, bw = slot - 14;
+    MONTHS.forEach(function (m, i) {
+      var split = monthSplit(i);
+      var colH = (YEAR[i] / max) * ch;
+      var cy = by + ch - colH;
+      split.forEach(function (s) {
+        var sh = (s.value / YEAR[i]) * colH;
+        U.rect(b, x + 20 + i * slot, cy, bw, Math.max(2, sh), { fill: s.color, name: 'stack: ' + s.name });
+        cy += sh;
+      });
+      U.text(b, x + 20 + i * slot, by + ch + 8, bw, 16, m, { size: 11, color: T.faint, align: 'center' });
+    });
+    U.legend(b, x + 20, y + h - 56, w - 40, SPEND);
+  };
+
+  A.yearHeatmap = function (b, x, y, w, h) {
+    U.card(b, x, y, w, h, { name: 'year heatmap' });
+    U.text(b, x + 20, y + 18, w - 40, 22, 'Category by month', { size: 15, weight: 700 });
+    U.text(b, x + 20, y + 40, w - 40, 18, 'Darker means a heavier month for that category', { size: 12, color: T.muted });
+    var labelW = 108;
+    var gx = x + 20 + labelW, gy = y + 82;
+    var cellW = (w - 40 - labelW) / 12 - 4;
+    var cellH = (h - 120) / SPEND.length - 4;
+    MONTHS.forEach(function (m, i) {
+      U.text(b, gx + i * (cellW + 4), gy - 20, cellW, 16, m, { size: 10, color: T.faint, align: 'center' });
+    });
+    SPEND.forEach(function (c, r) {
+      U.text(b, x + 20, gy + r * (cellH + 4), labelW - 8, cellH, c.name, { size: 11, color: T.body });
+      var vals = MONTHS.map(function (_, i) { return monthSplit(i)[r].value; });
+      var max = Math.max.apply(null, vals);
+      vals.forEach(function (v, i) {
+        U.rect(b, gx + i * (cellW + 4), gy + r * (cellH + 4), cellW, cellH, {
+          radius: 4, fill: c.color, opacity: 0.18 + 0.82 * (v / max), name: 'cell ' + c.name + ' ' + MONTHS[i]
+        });
+      });
+    });
+  };
+
+  A.categoryTrend = function (cat, values) {
+    return function (b, x, y, w, h) {
+      U.card(b, x, y, w, h, { name: 'category trend' });
+      U.icon(b, x + 20, y + 20, 18, cat.icon, cat.color);
+      U.text(b, x + 46, y + 18, w - 66, 22, cat.name + ' across 2026', { size: 15, weight: 700 });
+      U.text(b, x + 20, y + 44, w - 40, 18,
+        U.money(values.reduce(function (s, v) { return s + v; }, 0)) + ' total · peak ' +
+        MONTHS[values.indexOf(Math.max.apply(null, values))], { size: 12, color: T.muted });
+      U.polyline(b, x + 20, y + 80, w - 40, h - 130, values, { color: cat.color, area: true, name: 'chart/trend' });
+      MONTHS.forEach(function (m, i) {
+        U.text(b, x + 20 + i * ((w - 40) / 12), y + h - 40, (w - 40) / 12, 16, m, { size: 10, color: T.faint, align: 'center' });
+      });
+    };
+  };
+
+  A.yearCompare = function (b, x, y, w, h) {
+    var last = YEAR.map(function (v, i) { return Math.round(v * (0.86 + 0.06 * Math.sin(i))); });
+    U.card(b, x, y, w, h, { name: 'year over year' });
+    U.text(b, x + 20, y + 18, w - 40, 22, '2026 vs 2025', { size: 15, weight: 700 });
+    U.text(b, x + 20, y + 40, w - 40, 18, 'Spending is up ' +
+      U.pct(YEAR_TOTAL - last.reduce(function (s, v) { return s + v; }, 0), last.reduce(function (s, v) { return s + v; }, 0)) +
+      '% on last year', { size: 12, color: T.muted });
+    U.polyline(b, x + 20, y + 78, w - 40, h - 128, last, { color: T.faint, width: 2, name: 'chart/2025' });
+    U.polyline(b, x + 20, y + 78, w - 40, h - 128, YEAR, { color: T.primary, width: 2.5, name: 'chart/2026' });
+    U.ellipse(b, x + 20, y + h - 34, 8, 8, { fill: T.primary, name: 'legend dot' });
+    U.text(b, x + 34, y + h - 40, 60, 18, '2026', { size: 11, color: T.body });
+    U.ellipse(b, x + 96, y + h - 34, 8, 8, { fill: T.faint, name: 'legend dot' });
+    U.text(b, x + 110, y + h - 40, 60, 18, '2025', { size: 11, color: T.muted });
+  };
+
+  A.yearSummary = function (b, x, y, w, h) {
+    var hi = YEAR.indexOf(Math.max.apply(null, YEAR));
+    var lo = YEAR.indexOf(Math.min.apply(null, YEAR));
+    U.card(b, x, y, w, h, { name: 'year summary' });
+    U.text(b, x + 20, y + 18, w - 40, 18, 'Year to date 2026', { size: 13, weight: 500, color: T.muted });
+    U.text(b, x + 20, y + 40, w - 40, 40, U.money(YEAR_TOTAL), { size: 30, weight: 700, tracking: -0.8 });
+    var rows = [
+      ['Average per month', U.money(YEAR_TOTAL / 12)],
+      ['Highest month', MONTHS[hi] + ' · ' + U.money(YEAR[hi])],
+      ['Lowest month', MONTHS[lo] + ' · ' + U.money(YEAR[lo])],
+      ['Savings rate', '38%']
+    ];
+    rows.forEach(function (r, i) {
+      var ry = y + 96 + i * 30;
+      U.text(b, x + 20, ry, w - 140, 20, r[0], { size: 13, color: T.body });
+      U.text(b, x + w - 140, ry, 120, 20, r[1], { size: 13, weight: 600, color: T.ink, align: 'right' });
+      if (i < rows.length - 1) U.line(b, x + 20, ry + 26, w - 40, T.lineSoft);
+    });
+  };
+
+  A.monthList = function (b, x, y, w, h) {
+    U.card(b, x, y, w, h, { name: 'month by month' });
+    U.text(b, x + 20, y + 18, w - 40, 22, 'Month by month', { size: 15, weight: 700 });
+    var max = Math.max.apply(null, YEAR);
+    MONTHS.forEach(function (m, i) {
+      var ry = y + 54 + i * 28;
+      U.text(b, x + 20, ry, 34, 20, m, { size: 12, color: T.muted });
+      U.rect(b, x + 60, ry + 7, w - 160, 6, { radius: T.R.pill, fill: T.lineSoft, name: 'track' });
+      U.rect(b, x + 60, ry + 7, Math.max(6, (YEAR[i] / max) * (w - 160)), 6, {
+        radius: T.R.pill, fill: i === 10 ? T.primary : T.primarySoft, name: 'bar ' + m
+      });
+      U.text(b, x + w - 90, ry, 70, 20, U.money(YEAR[i]), { size: 12, weight: 600, align: 'right' });
+    });
+  };
+
+  A.savingsGoal = function (b, x, y, w, h) {
+    var saved = 8400, goal = 12000;
+    var size = Math.min(w, h) - 40;
+    var dx = x + (w - size) / 2, dy = y + (h - size) / 2;
+    U.donut(b, dx, dy, size, [
+      { value: saved, color: T.success },
+      { value: goal - saved, color: T.lineSoft }
+    ], { thickness: 18, gapAngle: 0, name: 'chart/savings ring' });
+    U.text(b, dx, dy + size / 2 - 30, size, 20, 'Emergency fund', { size: 11, color: T.faint, align: 'center' });
+    U.text(b, dx, dy + size / 2 - 10, size, 32, U.money(saved), {
+      size: 22, weight: 700, align: 'center', tracking: -0.5
+    });
+    U.text(b, dx, dy + size / 2 + 22, size, 18, 'of ' + U.money(goal) + ' · ' + U.pct(saved, goal) + '%',
+      { size: 11, color: T.muted, align: 'center' });
+  };
+
+  A.txnRow = function (label, cat, amount, when) {
+    return function (b, x, y, w, h) {
+      U.rect(b, x, y + (h - 36) / 2, 36, 36, { radius: T.R.md, fill: cat.soft, name: 'txn chip' });
+      U.icon(b, x + 9, y + (h - 36) / 2 + 9, 18, cat.icon, cat.color);
+      U.text(b, x + 48, y + 8, w - 150, 20, label, { size: 14, weight: 600, color: T.ink });
+      U.text(b, x + 48, y + 28, w - 150, 16, cat.name + ' · ' + when, { size: 12, color: T.muted });
+      U.text(b, x + w - 100, y, 100, h, '-' + U.money(amount), { size: 14, weight: 700, color: T.ink, align: 'right' });
+    };
+  };
+
+  A.txnList = function (b, x, y, w, h) {
+    var txns = [
+      ['Whole Foods', SPEND[1], 86, 'Today'],
+      ['Netflix', SPEND[6], 15, 'Yesterday'],
+      ['City Power', SPEND[3], 124, '12 Mar'],
+      ['Indigo flight', SPEND[2], 310, '9 Mar'],
+      ['Landlord', SPEND[0], 1450, '1 Mar']
+    ];
+    U.card(b, x, y, w, h, { name: 'recent transactions' });
+    U.text(b, x + 20, y + 18, w - 120, 22, 'Recent transactions', { size: 15, weight: 700 });
+    U.text(b, x + w - 90, y + 18, 70, 22, 'See all', { size: 12, weight: 600, color: T.primary, align: 'right' });
+    txns.forEach(function (t, i) {
+      A.txnRow(t[0], t[1], t[2], t[3])(b, x + 20, y + 54 + i * 56, w - 40, 52);
+      if (i < txns.length - 1) U.line(b, x + 20, y + 54 + i * 56 + 53, w - 40, T.lineSoft);
+    });
+  };
+
+  A.topMerchants = function (b, x, y, w, h) {
+    var list = [['Landlord', SPEND[0], 1450], ['Whole Foods', SPEND[1], 268],
+      ['Indigo', SPEND[2], 310], ['City Power', SPEND[3], 124], ['Spotify', SPEND[6], 11]];
+    var max = 1450;
+    U.card(b, x, y, w, h, { name: 'top merchants' });
+    U.text(b, x + 20, y + 18, w - 40, 22, 'Top merchants', { size: 15, weight: 700 });
+    list.forEach(function (m, i) {
+      var ry = y + 56 + i * 44;
+      U.text(b, x + 20, ry, w - 120, 18, m[0], { size: 13, weight: 500, color: T.ink });
+      U.text(b, x + w - 100, ry, 80, 18, U.money(m[2]), { size: 13, weight: 600, align: 'right' });
+      U.rect(b, x + 20, ry + 22, w - 40, 6, { radius: T.R.pill, fill: T.lineSoft, name: 'track' });
+      U.rect(b, x + 20, ry + 22, Math.max(6, (m[2] / max) * (w - 40)), 6, {
+        radius: T.R.pill, fill: m[1].color, name: 'bar'
+      });
+    });
+  };
+
+  K.financeTemplate = function (b, x, y, w, h) {
+    U.rect(b, x, y, w, h, { fill: T.canvas, name: 'app background' });
+    var sw = 260;
+    K.sidebar(b, x, y, sw, h);
+    K.headerDesktop(b, x + sw, y, w - sw, 72);
+    var cx = x + sw + 32;
+    var cw = w - sw - 64;
+    U.text(b, cx, y + 103, 460, 36, 'Personal finance', { size: 26, weight: 700, tracking: -0.6, leading: 1.2 });
+    U.text(b, cx, y + 138, 520, 20, 'March 2026 and the year so far', { size: 13, color: T.muted });
+    K.tabsSegmented(b, cx + cw - 200, y + 112, 200, 38);
+
+    var col = (cw - 48) / 4;
+    A.monthTotal(b, cx, y + 186, col, 150);
+    A.categoryCard(SPEND[0], 0)(b, cx + col + 16, y + 186, col, 150);
+    A.categoryCard(SPEND[1], 12)(b, cx + (col + 16) * 2, y + 186, col, 150);
+    A.categoryCard(SPEND[2], -6)(b, cx + (col + 16) * 3, y + 186, col, 150);
+
+    A.spendDonut({ legend: true })(b, cx, y + 360, cw * 0.46, 320);
+    A.categoryList(b, cx + cw * 0.46 + 24, y + 360, cw * 0.54 - 24, 320);
+
+    A.yearStacked(b, cx, y + 704, cw * 0.62 - 12, 340);
+    A.yearSummary(b, cx + cw * 0.62 + 12, y + 704, cw * 0.38 - 12, 340);
+
+    A.yearBars(b, cx, y + 1068, cw * 0.62 - 12, 320);
+    A.txnList(b, cx + cw * 0.62 + 12, y + 1068, cw * 0.38 - 12, 320);
+  };
+
   /* --------------------------------------------------------------- catalog */
 
   var CATALOG = [
-    { group: 'Foundations', name: 'Foundations/Color styles', w: 640, h: 320, bg: T.surface, draw: K.colorStyles },
-    { group: 'Foundations', name: 'Foundations/Typography', w: 640, h: 440, bg: T.surface, draw: K.typeStyles },
-    { group: 'Foundations', name: 'Foundations/Spacing and radius', w: 640, h: 260, bg: T.surface, draw: K.spacingStyles },
+    { group: 'Foundations', name: 'Color/Indigo', w: 120, h: 96, bg: T.surface, draw: A.swatch('indigo', T.primary) },
+    { group: 'Foundations', name: 'Color/Orchid', w: 120, h: 96, bg: T.surface, draw: A.swatch('orchid', T.orchid) },
+    { group: 'Foundations', name: 'Color/Rose', w: 120, h: 96, bg: T.surface, draw: A.swatch('rose', T.rose) },
+    { group: 'Foundations', name: 'Color/Blush', w: 120, h: 96, bg: T.surface, draw: A.swatch('blush', T.blush) },
+    { group: 'Foundations', name: 'Color/Success', w: 120, h: 96, bg: T.surface, draw: A.swatch('success', T.success) },
+    { group: 'Foundations', name: 'Color/Danger', w: 120, h: 96, bg: T.surface, draw: A.swatch('danger', T.danger) },
+    { group: 'Foundations', name: 'Color/Warn', w: 120, h: 96, bg: T.surface, draw: A.swatch('warn', T.warn) },
+    { group: 'Foundations', name: 'Color/Info', w: 120, h: 96, bg: T.surface, draw: A.swatch('info', T.info) },
+    { group: 'Foundations', name: 'Color/Ink', w: 120, h: 96, bg: T.surface, draw: A.swatch('ink', T.ink) },
+    { group: 'Foundations', name: 'Color/Body', w: 120, h: 96, bg: T.surface, draw: A.swatch('body', T.body) },
+    { group: 'Foundations', name: 'Color/Muted', w: 120, h: 96, bg: T.surface, draw: A.swatch('muted', T.muted) },
+    { group: 'Foundations', name: 'Color/Faint', w: 120, h: 96, bg: T.surface, draw: A.swatch('faint', T.faint) },
+    { group: 'Foundations', name: 'Color/Line', w: 120, h: 96, bg: T.surface, draw: A.swatch('line', T.line) },
+    { group: 'Foundations', name: 'Color/Canvas', w: 120, h: 96, bg: T.surface, draw: A.swatch('canvas', T.canvas) },
+    { group: 'Text', name: 'Heading/Display', w: 420, h: 68, bg: T.surface, draw: A.textStyle('Build faster', 48, 700) },
+    { group: 'Text', name: 'Heading/H1', w: 420, h: 46, bg: T.surface, draw: A.textStyle('Section headline', 32, 700) },
+    { group: 'Text', name: 'Heading/H2', w: 420, h: 36, bg: T.surface, draw: A.textStyle('Subsection headline', 24, 700) },
+    { group: 'Text', name: 'Heading/H3', w: 420, h: 28, bg: T.surface, draw: A.textStyle('Card title', 18, 600) },
+    { group: 'Text', name: 'Heading/H4', w: 420, h: 24, bg: T.surface, draw: A.textStyle('Group label', 16, 600) },
+    { group: 'Text', name: 'Text/Body large', w: 420, h: 24, bg: T.surface, draw: A.textStyle('Comfortable reading size for marketing copy.', 16, 400) },
+    { group: 'Text', name: 'Text/Primary', w: 420, h: 22, bg: T.surface, draw: A.textStyle('Primary text on the default surface.', 14, 400, T.ink) },
+    { group: 'Text', name: 'Text/Secondary', w: 420, h: 22, bg: T.surface, draw: A.textStyle('Secondary text for supporting copy.', 14, 400, T.body) },
+    { group: 'Text', name: 'Text/Muted', w: 420, h: 22, bg: T.surface, draw: A.textStyle('Muted text for metadata.', 14, 400, T.muted) },
+    { group: 'Text', name: 'Text/Disabled', w: 420, h: 22, bg: T.surface, draw: A.textStyle('Disabled text, not interactive.', 14, 400, T.faint) },
+    { group: 'Text', name: 'Text/Link', w: 420, h: 22, bg: T.surface, draw: A.textStyle('Inline link text', 14, 600, T.primary) },
+    { group: 'Text', name: 'Text/Error', w: 420, h: 20, bg: T.surface, draw: A.textStyle('Enter a valid email address', 12, 500, T.danger) },
+    { group: 'Text', name: 'Text/Warning', w: 420, h: 20, bg: T.surface, draw: A.textStyle('This plan expires in 3 days', 12, 500, T.warn) },
+    { group: 'Text', name: 'Text/Success', w: 420, h: 20, bg: T.surface, draw: A.textStyle('Looks good', 12, 500, T.success) },
+    { group: 'Text', name: 'Text/Caption', w: 420, h: 20, bg: T.surface, draw: A.textStyle('Helper text and metadata', 12, 500, T.muted) },
+    { group: 'Text', name: 'Text/Overline', w: 420, h: 20, bg: T.surface, draw: A.textStyle('EYEBROW LABEL', 11, 700, T.primary) },
+
+    { group: 'Canvas', name: 'Canvas/Desktop 1440', w: 1440, h: 2400, bg: T.surface, draw: A.canvas({}) },
+    { group: 'Canvas', name: 'Canvas/Desktop 1280', w: 1280, h: 2400, bg: T.surface, draw: A.canvas({}) },
+    { group: 'Canvas', name: 'Canvas/Laptop 1024', w: 1024, h: 2000, bg: T.surface, draw: A.canvas({}) },
+    { group: 'Canvas', name: 'Canvas/Tablet 768', w: 768, h: 1800, bg: T.surface, draw: A.canvas({}) },
+    { group: 'Canvas', name: 'Canvas/Mobile 390', w: 390, h: 1600, bg: T.surface, draw: A.canvas({}) },
+    { group: 'Canvas', name: 'Canvas/Content 1200', w: 1200, h: 1800, bg: T.surface, draw: A.canvas({ gap: 48, padY: 64, padX: 0 }) },
+    { group: 'Canvas', name: 'Canvas/Dashboard content 1180', w: 1180, h: 1600, bg: T.canvas, draw: A.canvas({ gap: 24, padY: 32, padX: 32 }) },
+    { group: 'Canvas', name: 'Canvas/Stack 360', w: 360, h: 600, bg: T.canvas, draw: A.canvas({ gap: 16, padY: 16, padX: 16 }) },
+    { group: 'Canvas', name: 'Screen/Desktop 1920x1080', w: 1920, h: 1080, bg: T.surface, draw: A.screen({}) },
+    { group: 'Canvas', name: 'Screen/Laptop 1440x900', w: 1440, h: 900, bg: T.surface, draw: A.screen({}) },
+    { group: 'Canvas', name: 'Screen/Laptop 1280x800', w: 1280, h: 800, bg: T.surface, draw: A.screen({}) },
+    { group: 'Canvas', name: 'Screen/Tablet 834x1194', w: 834, h: 1194, bg: T.surface, draw: A.screen({}) },
+    { group: 'Canvas', name: 'Screen/Tablet 768x1024', w: 768, h: 1024, bg: T.surface, draw: A.screen({}) },
+    { group: 'Canvas', name: 'Screen/Mobile 390x844', w: 390, h: 844, bg: T.surface, draw: A.screen({}) },
+    { group: 'Canvas', name: 'Screen/Mobile 360x640', w: 360, h: 640, bg: T.surface, draw: A.screen({}) },
+
+    { group: 'Canvas', name: 'Canvas/Grid 12 column', w: 1440, h: 900, bg: T.surface, draw: A.columnGrid(12, 24, 120) },
+    { group: 'Canvas', name: 'Canvas/Grid 4 column mobile', w: 390, h: 720, bg: T.surface, draw: A.columnGrid(4, 16, 20) },
+
+    { group: 'Base', name: 'Base/Card', w: 320, h: 200, bg: T.canvas, draw: A.card({}) },
+    { group: 'Base', name: 'Base/Card raised', w: 320, h: 200, bg: T.canvas, draw: A.card({ fill: T.raised, border: 'none' }) },
+    { group: 'Base', name: 'Base/Card small radius', w: 320, h: 200, bg: T.canvas, draw: A.card({ radius: T.R.md }) },
+    { group: 'Base', name: 'Base/Image placeholder', w: 320, h: 200, bg: T.canvas, draw: A.image({}) },
+    { group: 'Base', name: 'Base/Divider horizontal', w: 320, h: 8, bg: T.surface, draw: A.divider(false) },
+    { group: 'Base', name: 'Base/Divider vertical', w: 8, h: 200, bg: T.surface, draw: A.divider(true) },
+    { group: 'Base', name: 'Base/Sparkline', w: 240, h: 64, bg: T.surface, draw: A.sparkline },
+    { group: 'Base', name: 'Base/Bar group', w: 240, h: 120, bg: T.surface, draw: A.barGroup },
+
+    { group: 'Buttons', name: 'Button/Primary', w: 132, h: 44, bg: T.surface, draw: A.button('Primary', { variant: 'primary' }) },
+    { group: 'Buttons', name: 'Button/Secondary', w: 132, h: 44, bg: T.surface, draw: A.button('Secondary', { variant: 'secondary' }) },
+    { group: 'Buttons', name: 'Button/Soft', w: 132, h: 44, bg: T.surface, draw: A.button('Soft', { variant: 'soft' }) },
+    { group: 'Buttons', name: 'Button/Ghost', w: 132, h: 44, bg: T.surface, draw: A.button('Ghost', { variant: 'ghost' }) },
+    { group: 'Buttons', name: 'Button/Danger', w: 132, h: 44, bg: T.surface, draw: A.button('Delete', { variant: 'danger' }) },
+    { group: 'Buttons', name: 'Button/Dark', w: 132, h: 44, bg: T.surface, draw: A.button('Dark', { variant: 'dark' }) },
+    { group: 'Buttons', name: 'Button/Disabled', w: 132, h: 44, bg: T.surface, draw: A.button('Disabled', { disabled: true }) },
+    { group: 'Buttons', name: 'Button/Small', w: 104, h: 34, bg: T.surface, draw: A.button('Small', { size: 'sm' }) },
+    { group: 'Buttons', name: 'Button/Large', w: 168, h: 52, bg: T.surface, draw: A.button('Large', { size: 'lg' }) },
+    { group: 'Buttons', name: 'Button/Icon left', w: 168, h: 44, bg: T.surface, draw: A.button('New report', { icon: 'plus' }) },
+    { group: 'Buttons', name: 'Button/Icon right', w: 168, h: 44, bg: T.surface, draw: A.button('Continue', { variant: 'secondary', icon: 'arrowRight', iconSide: 'right' }) },
+    { group: 'Buttons', name: 'Button/Full width', w: 320, h: 44, bg: T.surface, draw: A.button('Continue', { variant: 'primary' }) },
+    { group: 'Buttons', name: 'Button/Pill', w: 148, h: 44, bg: T.surface, draw: A.button('Subscribe', { radius: T.R.pill }) },
+    { group: 'Buttons', name: 'Button/Back', w: 132, h: 44, bg: T.surface, draw: A.button('Back', { variant: 'ghost', icon: 'chevronLeft' }) },
+    { group: 'Buttons', name: 'Button/Cancel', w: 140, h: 44, bg: T.surface, draw: A.button('Cancel', { variant: 'secondary', icon: 'chevronLeft' }) },
+    { group: 'Buttons', name: 'Button/Close', w: 132, h: 44, bg: T.surface, draw: A.button('Close', { variant: 'secondary', icon: 'x' }) },
+    { group: 'Buttons', name: 'Button/Save', w: 132, h: 44, bg: T.surface, draw: A.button('Save', { variant: 'primary', icon: 'check' }) },
+    { group: 'Buttons', name: 'Button/Next', w: 132, h: 44, bg: T.surface, draw: A.button('Next', { variant: 'primary', icon: 'chevronRight', iconSide: 'right' }) },
+    { group: 'Buttons', name: 'Button/Text link', w: 120, h: 24, bg: T.surface, draw: A.button('Learn more', { variant: 'ghost', size: 'sm', height: 24 }) },
+    { group: 'Buttons', name: 'Button/Text link arrow', w: 148, h: 24, bg: T.surface, draw: A.button('Learn more', { variant: 'ghost', size: 'sm', height: 24, icon: 'arrowRight', iconSide: 'right' }) },
+    { group: 'Buttons', name: 'Button/Icon only', w: 44, h: 44, bg: T.surface, draw: A.iconButton('settings') },
+    { group: 'Buttons', name: 'Button/Icon only close', w: 44, h: 44, bg: T.surface, draw: A.iconButton('x') },
+    { group: 'Buttons', name: 'Button/Icon only more', w: 44, h: 44, bg: T.surface, draw: A.iconButton('more') },
+    { group: 'Buttons', name: 'Button/Icon only round', w: 44, h: 44, bg: T.surface, draw: A.iconButton('plus', { radius: T.R.pill }) },
+
+    { group: 'Badges', name: 'Badge/Success', w: 88, h: 26, bg: T.surface, draw: A.pill('Active', { bg: T.successSoft, fg: T.success }) },
+    { group: 'Badges', name: 'Badge/Warning', w: 92, h: 26, bg: T.surface, draw: A.pill('Pending', { bg: T.warnSoft, fg: T.warn }) },
+    { group: 'Badges', name: 'Badge/Danger', w: 84, h: 26, bg: T.surface, draw: A.pill('Failed', { bg: T.dangerSoft, fg: T.danger }) },
+    { group: 'Badges', name: 'Badge/Neutral', w: 80, h: 26, bg: T.surface, draw: A.pill('Draft', { bg: T.lineSoft, fg: T.muted }) },
+    { group: 'Badges', name: 'Badge/Brand', w: 72, h: 26, bg: T.surface, draw: A.pill('New', { bg: T.primarySoft, fg: T.primary }) },
+    { group: 'Badges', name: 'Badge/Count dot', w: 26, h: 26, bg: T.surface, draw: A.pill('3', { bg: T.danger, fg: T.white }) },
+    { group: 'Badges', name: 'Badge/Count overflow', w: 52, h: 26, bg: T.surface, draw: A.pill('99+', { bg: T.primary, fg: T.white }) },
+    { group: 'Badges', name: 'Tag/Outline', w: 88, h: 26, bg: T.surface, draw: A.pill('Design', { bg: T.surface, fg: T.body, border: T.line, radius: T.R.sm }) },
+    { group: 'Badges', name: 'Tag/Removable', w: 116, h: 26, bg: T.surface, draw: A.tag('Removable', { bg: T.lineSoft, fg: T.body, radius: T.R.sm }) },
+    { group: 'Badges', name: 'Delta/Up', w: 96, h: 26, bg: T.surface, draw: A.pill('+12.4%', { bg: T.successSoft, fg: T.success, icon: 'trendUp', padX: 8 }) },
+    { group: 'Badges', name: 'Delta/Down', w: 88, h: 26, bg: T.surface, draw: A.pill('-3.1%', { bg: T.dangerSoft, fg: T.danger, icon: 'trendDown', padX: 8 }) },
+
+    { group: 'Avatars', name: 'Avatar/24', w: 24, h: 24, bg: T.surface, draw: A.avatar({ initials: 'MT', tone: 0 }) },
+    { group: 'Avatars', name: 'Avatar/32', w: 32, h: 32, bg: T.surface, draw: A.avatar({ initials: 'MT', tone: 1 }) },
+    { group: 'Avatars', name: 'Avatar/40', w: 40, h: 40, bg: T.surface, draw: A.avatar({ initials: 'MT', tone: 2 }) },
+    { group: 'Avatars', name: 'Avatar/48', w: 48, h: 48, bg: T.surface, draw: A.avatar({ initials: 'MT', tone: 3 }) },
+    { group: 'Avatars', name: 'Avatar/Ring', w: 40, h: 40, bg: T.surface, draw: A.avatar({ initials: 'AB', tone: 1, ring: true }) },
+    { group: 'Avatars', name: 'Avatar/Presence', w: 44, h: 44, bg: T.surface, draw: A.avatarPresence({ initials: 'MT', tone: 0 }) },
+    { group: 'Avatars', name: 'Avatar/Overflow', w: 36, h: 36, bg: T.surface, draw: A.avatarOverflow },
+    { group: 'Avatars', name: 'Avatar/Stack', w: 88, h: 36, bg: T.surface, draw: A.avatarStack },
+
+    { group: 'Fields', name: 'Text field/Default', w: 320, h: 98, bg: T.surface, draw: A.field({ label: 'Email', placeholder: 'you@company.com', helper: 'We never share your email' }) },
+    { group: 'Fields', name: 'Text field/Focus', w: 320, h: 98, bg: T.surface, draw: A.field({ label: 'Email', value: 'mohan@northwind.io', state: 'focus', helper: 'Typing…' }) },
+    { group: 'Fields', name: 'Text field/Filled', w: 320, h: 98, bg: T.surface, draw: A.field({ label: 'Email', value: 'mohan@northwind.io', helper: ' ' }) },
+    { group: 'Fields', name: 'Text field/Error', w: 320, h: 98, bg: T.surface, draw: A.field({ label: 'Email', value: 'mohan@', state: 'error', helper: 'Enter a valid email address' }) },
+    { group: 'Fields', name: 'Text field/Disabled', w: 320, h: 98, bg: T.surface, draw: A.field({ label: 'Email', value: 'locked@company.com', state: 'disabled', helper: 'Managed by your admin' }) },
+    { group: 'Fields', name: 'Text field/With icons', w: 320, h: 98, bg: T.surface, draw: A.field({ label: 'Search', placeholder: 'Search customers', icon: 'search', trailingIcon: 'x', helper: 'Leading and trailing slots' }) },
+    { group: 'Fields', name: 'Text field/Valid', w: 320, h: 98, bg: T.surface, draw: A.field({ label: 'Email', value: 'mohan@northwind.io', state: 'success', helper: 'Looks good' }) },
+    { group: 'Fields', name: 'Text field/Warning', w: 320, h: 98, bg: T.surface, draw: A.field({ label: 'Email', value: 'mohan@northwind.co', state: 'warning', helper: 'Did you mean .io?' }) },
+    { group: 'Fields', name: 'Text field/Required', w: 320, h: 98, bg: T.surface, draw: A.field({ label: 'Email *', placeholder: 'you@company.com', state: 'error', helper: 'This field is required' }) },
+    { group: 'Fields', name: 'Textarea/Default', w: 420, h: 220, bg: T.surface, draw: A.textarea({}) },
+    { group: 'Fields', name: 'Textarea/Error', w: 420, h: 220, bg: T.surface, draw: A.textarea({ state: 'error', value: 'Too short.', helper: 'Add at least 40 characters', counter: '10 / 500' }) },
+    { group: 'Fields', name: 'Textarea/Valid', w: 420, h: 220, bg: T.surface, draw: A.textarea({ state: 'success', helper: 'Saved', counter: '128 / 500' }) },
+    { group: 'Fields', name: 'Dropdown/Closed', w: 320, h: 96, bg: T.surface, draw: A.select({}) },
+    { group: 'Fields', name: 'Dropdown/Error', w: 320, h: 96, bg: T.surface, draw: A.select({ state: 'error', helper: 'Pick a country to continue' }) },
+    { group: 'Fields', name: 'Dropdown/Valid', w: 320, h: 96, bg: T.surface, draw: A.select({ state: 'success', value: 'India', helper: 'Looks good' }) },
+    { group: 'Fields', name: 'Dropdown/Disabled', w: 320, h: 96, bg: T.surface, draw: A.select({ state: 'disabled', value: 'Locked by admin' }) },
+    { group: 'Fields', name: 'Dropdown/Open', w: 320, h: 380, bg: T.surface, draw: K.dropdownOpen },
+    { group: 'Fields', name: 'Search/Bar', w: 480, h: 80, bg: T.surface, draw: K.searchBar },
+    { group: 'Fields', name: 'Date picker/Calendar', w: 340, h: 380, bg: T.canvas, draw: K.datePicker },
+    { group: 'Fields', name: 'Upload/Dropzone', w: 480, h: 240, bg: T.surface, draw: K.uploadZone },
+    { group: 'Fields', name: 'Form/Login', w: 440, h: 620, bg: T.canvas, draw: K.loginForm },
+
+    { group: 'Choice', name: 'Checkbox/Checked', w: 240, h: 24, bg: T.surface, draw: A.checkbox('checked', 'Email notifications') },
+    { group: 'Choice', name: 'Checkbox/Unchecked', w: 240, h: 24, bg: T.surface, draw: A.checkbox('default', 'SMS notifications') },
+    { group: 'Choice', name: 'Checkbox/Mixed', w: 240, h: 24, bg: T.surface, draw: A.checkbox('mixed', 'Select all (partial)') },
+    { group: 'Choice', name: 'Checkbox/Disabled', w: 240, h: 24, bg: T.surface, draw: A.checkbox('disabled', 'Locked option') },
+    { group: 'Choice', name: 'Checkbox/Bare', w: 20, h: 20, bg: T.surface, draw: A.checkbox('checked', null) },
+    { group: 'Choice', name: 'Checkbox/Error', w: 260, h: 44, bg: T.surface, draw: A.choiceError('Accept the terms', 'You must accept before continuing') },
+    { group: 'Choice', name: 'Radio/Checked', w: 240, h: 24, bg: T.surface, draw: A.radio('checked', 'Monthly billing') },
+    { group: 'Choice', name: 'Radio/Unchecked', w: 240, h: 24, bg: T.surface, draw: A.radio('default', 'Annual billing (save 20%)') },
+    { group: 'Choice', name: 'Radio/Disabled', w: 240, h: 24, bg: T.surface, draw: A.radio('disabled', 'Custom invoice') },
+    { group: 'Choice', name: 'Radio/Bare', w: 20, h: 20, bg: T.surface, draw: A.radio('checked', null) },
+    { group: 'Choice', name: 'Toggle/On', w: 220, h: 24, bg: T.surface, draw: A.toggle(true, 'Two factor auth') },
+    { group: 'Choice', name: 'Toggle/Off', w: 220, h: 24, bg: T.surface, draw: A.toggle(false, 'Beta features') },
+    { group: 'Choice', name: 'Toggle/Bare on', w: 44, h: 24, bg: T.surface, draw: A.toggle(true, null) },
+    { group: 'Choice', name: 'Toggle/Bare off', w: 44, h: 24, bg: T.surface, draw: A.toggle(false, null) },
+    { group: 'Choice', name: 'Slider/Range', w: 320, h: 56, bg: T.surface, draw: A.slider },
+
+    { group: 'Indicators', name: 'Progress/Bar', w: 320, h: 8, bg: T.surface, draw: A.progress(0.68) },
+    { group: 'Indicators', name: 'Progress/With labels', w: 320, h: 30, bg: T.surface, draw: A.progressLabelled },
+    { group: 'Indicators', name: 'Stepper/Three steps', w: 520, h: 74, bg: T.surface, draw: A.stepper },
+    { group: 'Indicators', name: 'Overlay/Tooltip', w: 168, h: 46, bg: T.surface, draw: A.tooltip },
+    { group: 'Indicators', name: 'Overlay/Popover', w: 224, h: 180, bg: T.canvas, draw: A.popover },
+
+    { group: 'Menu', name: 'Menu item/Default', w: 236, h: 40, bg: T.surface, draw: A.menuItem('Dashboard', 'home') },
+    { group: 'Menu', name: 'Menu item/Active', w: 236, h: 40, bg: T.surface, draw: A.menuItem('Dashboard', 'home', { state: 'active' }) },
+    { group: 'Menu', name: 'Menu item/Active with bar', w: 236, h: 40, bg: T.surface, draw: A.menuItem('Dashboard', 'home', { state: 'active', bar: true }) },
+    { group: 'Menu', name: 'Menu item/Hover', w: 236, h: 40, bg: T.surface, draw: A.menuItem('Dashboard', 'home', { state: 'hover' }) },
+    { group: 'Menu', name: 'Menu item/Disabled', w: 236, h: 40, bg: T.surface, draw: A.menuItem('Dashboard', 'home', { state: 'disabled' }) },
+    { group: 'Menu', name: 'Menu item/With badge', w: 236, h: 40, bg: T.surface, draw: A.menuItem('Inbox', 'inbox', { badge: '12' }) },
+    { group: 'Menu', name: 'Menu item/Expandable', w: 236, h: 40, bg: T.surface, draw: A.menuItem('Reports', 'chart', { chevron: 'chevronRight' }) },
+    { group: 'Menu', name: 'Menu item/Expanded', w: 236, h: 40, bg: T.surface, draw: A.menuItem('Reports', 'chart', { chevron: 'chevronDown', state: 'active' }) },
+    { group: 'Menu', name: 'Menu item/Sub item', w: 236, h: 36, bg: T.surface, draw: A.menuItem('Monthly revenue', null, { indent: true }) },
+    { group: 'Menu', name: 'Menu item/Add new', w: 236, h: 40, bg: T.surface, draw: A.menuAddItem('Add item') },
+    { group: 'Menu', name: 'Menu item/Section label', w: 236, h: 20, bg: T.surface, draw: A.menuLabel('Workspace') },
+    { group: 'Menu', name: 'Menu item/Divider', w: 236, h: 8, bg: T.surface, draw: A.divider(false) },
+    { group: 'Menu', name: 'Menu item/Rail', w: 44, h: 44, bg: T.surface, draw: A.menuRailItem('home') },
+    { group: 'Menu', name: 'Menu item/Rail active', w: 44, h: 44, bg: T.surface, draw: A.menuRailItem('home', { state: 'active' }) },
+
+    { group: 'Menu', name: 'Menu item/Dashboard', w: 236, h: 40, bg: T.surface, draw: A.menuItem('Dashboard', 'home') },
+    { group: 'Menu', name: 'Menu item/Analytics', w: 236, h: 40, bg: T.surface, draw: A.menuItem('Analytics', 'chart') },
+    { group: 'Menu', name: 'Menu item/Orders', w: 236, h: 40, bg: T.surface, draw: A.menuItem('Orders', 'cart') },
+    { group: 'Menu', name: 'Menu item/Customers', w: 236, h: 40, bg: T.surface, draw: A.menuItem('Customers', 'users') },
+    { group: 'Menu', name: 'Menu item/Products', w: 236, h: 40, bg: T.surface, draw: A.menuItem('Products', 'grid') },
+    { group: 'Menu', name: 'Menu item/Billing', w: 236, h: 40, bg: T.surface, draw: A.menuItem('Billing', 'card') },
+    { group: 'Menu', name: 'Menu item/Team', w: 236, h: 40, bg: T.surface, draw: A.menuItem('Team', 'user') },
+    { group: 'Menu', name: 'Menu item/Inbox', w: 236, h: 40, bg: T.surface, draw: A.menuItem('Inbox', 'inbox') },
+    { group: 'Menu', name: 'Menu item/Calendar', w: 236, h: 40, bg: T.surface, draw: A.menuItem('Calendar', 'calendar') },
+    { group: 'Menu', name: 'Menu item/Messages', w: 236, h: 40, bg: T.surface, draw: A.menuItem('Messages', 'mail') },
+    { group: 'Menu', name: 'Menu item/Notifications', w: 236, h: 40, bg: T.surface, draw: A.menuItem('Notifications', 'bell', { badge: '3' }) },
+    { group: 'Menu', name: 'Menu item/Integrations', w: 236, h: 40, bg: T.surface, draw: A.menuItem('Integrations', 'zap') },
+    { group: 'Menu', name: 'Menu item/Security', w: 236, h: 40, bg: T.surface, draw: A.menuItem('Security', 'shield') },
+    { group: 'Menu', name: 'Menu item/Uploads', w: 236, h: 40, bg: T.surface, draw: A.menuItem('Uploads', 'upload') },
+    { group: 'Menu', name: 'Menu item/Favourites', w: 236, h: 40, bg: T.surface, draw: A.menuItem('Favourites', 'star') },
+    { group: 'Menu', name: 'Menu item/Help', w: 236, h: 40, bg: T.surface, draw: A.menuItem('Help centre', 'info') },
+    { group: 'Menu', name: 'Menu item/Settings', w: 236, h: 40, bg: T.surface, draw: A.menuItem('Settings', 'settings') },
+    { group: 'Menu', name: 'Menu item/Log out', w: 236, h: 40, bg: T.surface, draw: A.menuItem('Log out', 'logout') },
+
+    { group: 'Menu', name: 'Menu option/Default', w: 268, h: 34, bg: T.surface, draw: A.menuOption('Duplicate') },
+    { group: 'Menu', name: 'Menu option/Hover', w: 268, h: 34, bg: T.surface, draw: A.menuOption('Duplicate', { state: 'hover' }) },
+    { group: 'Menu', name: 'Menu option/Selected', w: 268, h: 34, bg: T.surface, draw: A.menuOption('India', { state: 'selected' }) },
+    { group: 'Menu', name: 'Menu option/Disabled', w: 268, h: 34, bg: T.surface, draw: A.menuOption('Move to archive', { state: 'disabled' }) },
+    { group: 'Menu', name: 'Menu option/Danger', w: 268, h: 34, bg: T.surface, draw: A.menuOption('Delete report', { state: 'danger', icon: 'x' }) },
+    { group: 'Menu', name: 'Menu option/With icon', w: 268, h: 34, bg: T.surface, draw: A.menuOption('Export CSV', { icon: 'upload' }) },
+    { group: 'Menu', name: 'Menu option/With shortcut', w: 268, h: 34, bg: T.surface, draw: A.menuOption('New report', { icon: 'plus', shortcut: 'Ctrl N' }) },
+
+    { group: 'Menu', name: 'Nav link/Default', w: 110, h: 40, bg: T.surface, draw: A.navLink('Pricing') },
+    { group: 'Menu', name: 'Nav link/Active', w: 110, h: 40, bg: T.surface, draw: A.navLink('Product', { state: 'active' }) },
+    { group: 'Menu', name: 'Nav link/Disabled', w: 110, h: 40, bg: T.surface, draw: A.navLink('Soon', { state: 'disabled' }) },
 
     { group: 'Navigation', name: 'Nav/Header desktop', w: 1440, h: 72, bg: T.surface, draw: K.headerDesktop },
     { group: 'Navigation', name: 'Nav/Header mobile hamburger', w: 390, h: 64, bg: T.surface, draw: K.headerMobile },
@@ -1444,32 +2392,48 @@
     { group: 'Navigation', name: 'Nav/Pagination', w: 380, h: 40, bg: T.surface, draw: K.pagination },
     { group: 'Navigation', name: 'Nav/Footer', w: 1440, h: 320, bg: T.canvas, draw: K.footer },
 
-    { group: 'Inputs', name: 'Input/Text field states', w: 660, h: 420, bg: T.surface, draw: K.inputStates },
-    { group: 'Inputs', name: 'Input/Textarea', w: 420, h: 220, bg: T.surface, draw: K.textarea },
-    { group: 'Inputs', name: 'Input/Dropdown closed', w: 320, h: 104, bg: T.surface, draw: K.dropdownClosed },
-    { group: 'Inputs', name: 'Input/Dropdown open (DDL)', w: 320, h: 380, bg: T.surface, draw: K.dropdownOpen },
-    { group: 'Inputs', name: 'Input/Search bar', w: 480, h: 80, bg: T.surface, draw: K.searchBar },
-    { group: 'Inputs', name: 'Input/Checkbox and radio', w: 320, h: 340, bg: T.surface, draw: K.choiceControls },
-    { group: 'Inputs', name: 'Input/Toggle and slider', w: 400, h: 230, bg: T.surface, draw: K.toggleSlider },
-    { group: 'Inputs', name: 'Input/Date picker', w: 340, h: 380, bg: T.canvas, draw: K.datePicker },
-    { group: 'Inputs', name: 'Input/Upload dropzone', w: 480, h: 240, bg: T.surface, draw: K.uploadZone },
-    { group: 'Inputs', name: 'Input/Login form', w: 440, h: 620, bg: T.canvas, draw: K.loginForm },
-
-    { group: 'Atoms', name: 'Atom/Buttons', w: 660, h: 300, bg: T.surface, draw: K.buttons },
-    { group: 'Atoms', name: 'Atom/Badges chips tags', w: 620, h: 240, bg: T.surface, draw: K.badges },
-    { group: 'Atoms', name: 'Atom/Avatars', w: 480, h: 210, bg: T.surface, draw: K.avatars },
-    { group: 'Atoms', name: 'Atom/Progress and stepper', w: 520, h: 220, bg: T.surface, draw: K.progressStepper },
-    { group: 'Atoms', name: 'Atom/Tooltip and popover', w: 500, h: 220, bg: T.surface, draw: K.tooltipPopover },
-
     { group: 'Data', name: 'KPI/Card basic', w: 280, h: 132, bg: T.canvas, draw: K.kpiBasic },
     { group: 'Data', name: 'KPI/Card sparkline', w: 280, h: 170, bg: T.canvas, draw: K.kpiSparkline },
     { group: 'Data', name: 'KPI/Card with icon', w: 300, h: 150, bg: T.canvas, draw: K.kpiIcon },
-    { group: 'Data', name: 'KPI/Row of four', w: 1160, h: 150, bg: T.canvas, draw: K.kpiRow },
     { group: 'Data', name: 'Data/Table', w: 940, h: 440, bg: T.canvas, draw: K.table },
     { group: 'Data', name: 'Data/Bar chart card', w: 560, h: 340, bg: T.canvas, draw: K.chartBar },
     { group: 'Data', name: 'Data/Line chart card', w: 560, h: 340, bg: T.canvas, draw: K.chartLine },
     { group: 'Data', name: 'Data/Activity feed', w: 400, h: 320, bg: T.canvas, draw: K.activityFeed },
     { group: 'Data', name: 'Data/Empty state', w: 560, h: 300, bg: T.surface, draw: K.emptyState },
+
+    { group: 'Finance', name: 'Spend/Month total', w: 300, h: 170, bg: T.canvas, draw: A.monthTotal },
+    { group: 'Finance', name: 'Spend/Cash flow', w: 340, h: 220, bg: T.canvas, draw: A.cashflow },
+    { group: 'Finance', name: 'Spend/Category row', w: 360, h: 36, bg: T.surface, draw: A.categoryRow(SPEND[1]) },
+    { group: 'Finance', name: 'Spend/Category list', w: 380, h: 420, bg: T.canvas, draw: A.categoryList },
+    { group: 'Finance', name: 'Spend/Donut', w: 300, h: 300, bg: T.canvas, draw: A.spendDonut({}) },
+    { group: 'Finance', name: 'Spend/Donut with legend', w: 560, h: 300, bg: T.canvas, draw: A.spendDonut({ legend: true }) },
+    { group: 'Finance', name: 'Spend/Stacked bar', w: 520, h: 104, bg: T.surface, draw: A.spendStack },
+    { group: 'Finance', name: 'Spend/Daily bars', w: 560, h: 280, bg: T.canvas, draw: A.dailySpend },
+    { group: 'Finance', name: 'Spend/Savings goal', w: 260, h: 260, bg: T.canvas, draw: A.savingsGoal },
+    { group: 'Finance', name: 'Spend/Top merchants', w: 360, h: 280, bg: T.canvas, draw: A.topMerchants },
+    { group: 'Finance', name: 'Spend/Transaction row', w: 380, h: 52, bg: T.surface, draw: A.txnRow('Whole Foods', SPEND[1], 86, 'Today') },
+    { group: 'Finance', name: 'Spend/Transaction list', w: 400, h: 350, bg: T.canvas, draw: A.txnList },
+
+    { group: 'Finance', name: 'Spend card/Rent', w: 240, h: 160, bg: T.canvas, draw: A.categoryCard(SPEND[0], 0) },
+    { group: 'Finance', name: 'Spend card/Groceries', w: 240, h: 160, bg: T.canvas, draw: A.categoryCard(SPEND[1], 12) },
+    { group: 'Finance', name: 'Spend card/Travel', w: 240, h: 160, bg: T.canvas, draw: A.categoryCard(SPEND[2], -6) },
+    { group: 'Finance', name: 'Spend card/Utilities', w: 240, h: 160, bg: T.canvas, draw: A.categoryCard(SPEND[3], 4) },
+    { group: 'Finance', name: 'Spend card/Entertainment', w: 240, h: 160, bg: T.canvas, draw: A.categoryCard(SPEND[4], -18) },
+    { group: 'Finance', name: 'Spend card/Others', w: 240, h: 160, bg: T.canvas, draw: A.categoryCard(SPEND[5], 3) },
+    { group: 'Finance', name: 'Spend card/Subscriptions', w: 240, h: 160, bg: T.canvas, draw: A.categoryCard(SPEND[6], 22) },
+
+    { group: 'Finance', name: 'Budget/On track', w: 360, h: 60, bg: T.surface, draw: A.budgetBar(SPEND[1], 800) },
+    { group: 'Finance', name: 'Budget/Near limit', w: 360, h: 60, bg: T.surface, draw: A.budgetBar(SPEND[2], 340) },
+    { group: 'Finance', name: 'Budget/Over', w: 360, h: 60, bg: T.surface, draw: A.budgetBar(SPEND[0], 1300) },
+
+    { group: 'Finance', name: 'Year/Summary', w: 320, h: 240, bg: T.canvas, draw: A.yearSummary },
+    { group: 'Finance', name: 'Year/Monthly bars', w: 640, h: 320, bg: T.canvas, draw: A.yearBars },
+    { group: 'Finance', name: 'Year/Stacked by category', w: 660, h: 340, bg: T.canvas, draw: A.yearStacked },
+    { group: 'Finance', name: 'Year/Category heatmap', w: 720, h: 300, bg: T.canvas, draw: A.yearHeatmap },
+    { group: 'Finance', name: 'Year/Month list', w: 360, h: 400, bg: T.canvas, draw: A.monthList },
+    { group: 'Finance', name: 'Year/Versus last year', w: 560, h: 300, bg: T.canvas, draw: A.yearCompare },
+    { group: 'Finance', name: 'Year/Groceries trend', w: 560, h: 280, bg: T.canvas, draw: A.categoryTrend(SPEND[1], [520, 486, 620, 574, 610, 548, 662, 590, 512, 636, 668, 652]) },
+    { group: 'Finance', name: 'Year/Travel trend', w: 560, h: 280, bg: T.canvas, draw: A.categoryTrend(SPEND[2], [120, 90, 310, 260, 180, 420, 680, 240, 130, 210, 160, 380]) },
 
     { group: 'Sections', name: 'Hero/Split with visual', w: 1440, h: 560, bg: T.canvas, draw: K.heroSplit },
     { group: 'Sections', name: 'Hero/Centered', w: 1440, h: 500, bg: T.surface, draw: K.heroCentered },
@@ -1481,13 +2445,31 @@
     { group: 'Sections', name: 'Section/FAQ accordion', w: 720, h: 420, bg: T.surface, draw: K.accordion },
 
     { group: 'Overlays', name: 'Overlay/Modal dialog', w: 600, h: 360, bg: T.canvas, draw: K.modal },
-    { group: 'Overlays', name: 'Feedback/Alert banners', w: 560, h: 380, bg: T.surface, draw: K.alerts },
-    { group: 'Overlays', name: 'Feedback/Toasts', w: 400, h: 320, bg: T.canvas, draw: K.toasts },
     { group: 'Overlays', name: 'Overlay/Command palette', w: 620, h: 400, bg: T.canvas, draw: K.commandPalette },
 
+    { group: 'Feedback', name: 'Alert/Info', w: 520, h: 72, bg: T.surface, draw: A.alert('info', T.infoSoft, T.info, 'Scheduled maintenance', 'Northwind will be read only on Sunday 02:00–03:00 UTC.') },
+    { group: 'Feedback', name: 'Alert/Success', w: 520, h: 72, bg: T.surface, draw: A.alert('checkCircle', T.successSoft, T.success, 'Payment received', 'Invoice #2481 was paid. A receipt is on its way to your inbox.') },
+    { group: 'Feedback', name: 'Alert/Warning', w: 520, h: 72, bg: T.surface, draw: A.alert('alert', T.warnSoft, T.warn, 'Usage at 92%', 'You are close to your monthly event limit. Consider upgrading.') },
+    { group: 'Feedback', name: 'Alert/Error', w: 520, h: 72, bg: T.surface, draw: A.alert('x', T.dangerSoft, T.danger, 'Sync failed', 'We could not reach the Postgres source. Check credentials and retry.') },
+    { group: 'Feedback', name: 'Toast/Success', w: 360, h: 76, bg: T.canvas, draw: A.toast('checkCircle', T.success, 'Report exported', 'revenue-q1.csv is ready to download.') },
+    { group: 'Feedback', name: 'Toast/Info', w: 360, h: 76, bg: T.canvas, draw: A.toast('info', T.info, 'Invite sent', 'grace@globex.com will get access shortly.') },
+    { group: 'Feedback', name: 'Toast/Warning', w: 360, h: 76, bg: T.canvas, draw: A.toast('alert', T.warn, 'Usage at 92%', 'You are close to your monthly event limit.') },
+    { group: 'Feedback', name: 'Toast/Error', w: 360, h: 76, bg: T.canvas, draw: A.toast('alert', T.danger, 'Upload failed', 'File exceeds the 10 MB limit.') },
+    { group: 'Feedback', name: 'Toast/Stack bottom right', w: 520, h: 360, bg: T.canvas, draw: A.toastStack },
+
+    { group: 'Templates', name: 'Page/Login desktop split', w: 1440, h: 900, bg: T.surface, draw: K.loginSplit },
+    { group: 'Templates', name: 'Page/Login desktop centred', w: 1440, h: 900, bg: T.canvas, draw: K.loginCentred },
+    { group: 'Templates', name: 'Page/Login tablet', w: 768, h: 1024, bg: T.canvas, draw: K.loginCentred },
+    { group: 'Templates', name: 'Page/Login mobile', w: 390, h: 844, bg: T.surface, draw: K.loginMobile },
     { group: 'Templates', name: 'Page/Dashboard template', w: 1440, h: 1180, bg: T.canvas, draw: K.dashboardTemplate },
-    { group: 'Templates', name: 'Page/Landing template', w: 1440, h: 2240, bg: T.surface, draw: K.landingTemplate }
+    { group: 'Templates', name: 'Page/Landing template', w: 1440, h: 2240, bg: T.surface, draw: K.landingTemplate },
+    { group: 'Templates', name: 'Page/Personal finance template', w: 1440, h: 1440, bg: T.canvas, draw: K.financeTemplate }
   ];
+
+  /* one board per icon so icons can be swapped without touching a sheet */
+  Object.keys(ICONS).forEach(function (key) {
+    CATALOG.push({ group: 'Icons', name: 'Icon/' + key, w: 24, h: 24, bg: T.surface, draw: A.icon(key) });
+  });
 
   var GROUPS = CATALOG.reduce(function (acc, c) {
     if (acc.indexOf(c.group) === -1) acc.push(c.group);
@@ -1504,19 +2486,64 @@
     return { x: 0, y: 0 };
   }
 
+  /* A fresh page keeps the kit off whatever the designer is working on. Falls
+   * back to the current page when the running API cannot create one. */
+  function openNewPage(name) {
+    try {
+      if (typeof penpot.createPage !== 'function') return null;
+      var page = penpot.createPage();
+      if (!page) return null;
+      try { page.name = name; } catch (e) { /* name is read only on old builds */ }
+      try { if (typeof penpot.openPage === 'function') penpot.openPage(page); } catch (e) { /* noop */ }
+      return page;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function selectionOf(wanted, names) {
+    return CATALOG.filter(function (c) {
+      if (names) return names.indexOf(c.name) !== -1;
+      return wanted.indexOf(c.group) !== -1;
+    });
+  }
+
+  /* The page is as wide as the widest component it has to hold, never narrower,
+   * so nothing is clipped and no row leaves a half empty gutter. */
+  function pageWidthFor(entries, requested) {
+    var widest = entries.reduce(function (m, c) { return Math.max(m, c.w); }, 0);
+    var want = Number(requested) > 0 ? Number(requested) : 1440;
+    return Math.max(widest, want);
+  }
+
+  /* small atoms sit closer together than page sized boards */
+  function gapFor(entries) {
+    var widest = entries.reduce(function (m, c) { return Math.max(m, c.w); }, 0);
+    if (widest <= 120) return 24;
+    if (widest <= 480) return 40;
+    return 72;
+  }
+
   function buildKit(options) {
     options = options || {};
     var wanted = options.groups && options.groups.length ? options.groups : GROUPS;
-    var origin = options.origin || originPoint();
-    var maxRowWidth = options.maxRowWidth || 4400;
-    var gap = 72;
+    /* when names are supplied only those components are drawn, so a designer can
+     * pull a single button or card instead of a whole group */
+    var names = options.names && options.names.length ? options.names : null;
+    var selection = selectionOf(wanted, names);
+    var pageWidth = options.maxRowWidth || pageWidthFor(selection, options.pageWidth);
+    var page = options.newPage === false ? null : openNewPage(options.pageName || 'Wireframe Kit');
+    var origin = options.origin || (page ? { x: 0, y: 0 } : originPoint());
     var made = [];
     var components = 0;
     var cursorY = origin.y;
+    var usedWidth = 0;
+    var usedHeight = 0;
 
     GROUPS.forEach(function (group) {
-      if (wanted.indexOf(group) === -1) return;
-      var entries = CATALOG.filter(function (c) { return c.group === group; });
+      var entries = selection.filter(function (c) { return c.group === group; });
+      if (!entries.length) return;
+      var gap = gapFor(entries);
 
       var label = penpot.createText(group.toUpperCase());
       if (label) {
@@ -1535,7 +2562,7 @@
       var cx = origin.x;
       var rowH = 0;
       entries.forEach(function (entry) {
-        if (cx !== origin.x && (cx - origin.x) + entry.w > maxRowWidth) {
+        if (cx !== origin.x && (cx - origin.x) + entry.w > pageWidth) {
           cx = origin.x;
           cursorY += rowH + gap;
           rowH = 0;
@@ -1551,6 +2578,8 @@
         made.push(board);
         cx += entry.w + gap;
         rowH = Math.max(rowH, entry.h);
+        usedWidth = Math.max(usedWidth, cx - gap - origin.x);
+        usedHeight = Math.max(usedHeight, board.y + entry.h - origin.y);
       });
       cursorY += rowH + gap * 2;
     });
@@ -1566,10 +2595,24 @@
 
     try { if (penpot.viewport && penpot.viewport.zoomIntoView) penpot.viewport.zoomIntoView(made); } catch (e) { /* noop */ }
 
-    return { boards: made.length, components: components, groups: wanted.slice() };
+    return {
+      boards: made.length,
+      components: components,
+      groups: wanted.slice(),
+      page: page ? (page.name || options.pageName || 'Wireframe Kit') : null,
+      width: usedWidth,
+      height: usedHeight
+    };
   }
 
-  global.WIREFRAME_KIT = { T: T, ICONS: ICONS, U: U, K: K, CATALOG: CATALOG, GROUPS: GROUPS, buildKit: buildKit };
+  function manifest() {
+    return CATALOG.map(function (c) { return { group: c.group, name: c.name, w: c.w, h: c.h }; });
+  }
+
+  global.WIREFRAME_KIT = {
+    T: T, ICONS: ICONS, U: U, K: K, A: A,
+    CATALOG: CATALOG, GROUPS: GROUPS, manifest: manifest, buildKit: buildKit
+  };
 
   /* --------------------------------------------------------------- bridge */
 
@@ -1579,23 +2622,31 @@
     penpot.ui.onMessage(function (msg) {
       if (!msg) return;
       if (msg.type === 'ready') {
-        penpot.ui.sendMessage({ type: 'groups', payload: GROUPS });
+        penpot.ui.sendMessage({ type: 'catalog', payload: manifest() });
         return;
       }
       if (msg.type !== 'generate') return;
       try {
-        var res = buildKit({ groups: msg.groups, asComponents: !!msg.asComponents });
+        var res = buildKit({
+          groups: msg.groups,
+          names: msg.names,
+          asComponents: !!msg.asComponents,
+          newPage: msg.newPage !== false,
+          pageName: msg.pageName,
+          pageWidth: msg.pageWidth
+        });
         penpot.ui.sendMessage({
           type: 'done',
-          payload: 'Created ' + res.boards + ' boards' +
-            (res.components ? ' and registered ' + res.components + ' components' : '') +
-            ' across ' + res.groups.length + ' groups.'
+          payload: 'Created ' + res.boards + ' component board' + (res.boards === 1 ? '' : 's') +
+            (res.page ? ' on a new page "' + res.page + '"' : ' on the current page') +
+            ', ' + Math.round(res.width) + '×' + Math.round(res.height) + ' px' +
+            (res.components ? ', ' + res.components + ' registered in the library' : '') + '.'
         });
       } catch (err) {
         penpot.ui.sendMessage({ type: 'error', payload: String((err && err.message) || err) });
       }
     });
 
-    penpot.ui.sendMessage({ type: 'groups', payload: GROUPS });
+    penpot.ui.sendMessage({ type: 'catalog', payload: manifest() });
   }
 })(typeof globalThis !== 'undefined' ? globalThis : this);

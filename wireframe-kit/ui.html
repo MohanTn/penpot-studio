@@ -6,41 +6,68 @@
       :root { color-scheme: light dark; }
       body {
         font: 13px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
-        margin: 0; padding: 16px; color: #0F172A; background: #FFFFFF;
+        margin: 0; padding: 16px; color: #241F45; background: #FFFFFF;
       }
       h1 { font-size: 15px; margin: 0 0 4px; }
-      p.lead { margin: 0 0 14px; color: #64748B; font-size: 12px; }
-      fieldset { border: 1px solid #E2E8F0; border-radius: 10px; padding: 10px 12px; margin: 0 0 12px; }
-      legend { font-size: 11px; font-weight: 700; letter-spacing: .6px; color: #64748B; padding: 0 4px; }
-      label { display: flex; align-items: center; gap: 8px; padding: 3px 0; cursor: pointer; }
-      .row { display: flex; gap: 8px; margin-bottom: 10px; }
-      button {
-        flex: 1; padding: 9px 12px; border-radius: 8px; border: 1px solid #E2E8F0;
-        background: #FFFFFF; color: #334155; font-weight: 600; cursor: pointer;
+      p.lead { margin: 0 0 12px; color: #7C7699; font-size: 12px; }
+      input[type="search"] {
+        width: 100%; box-sizing: border-box; padding: 8px 10px; margin-bottom: 10px;
+        border: 1px solid #E6E1F0; border-radius: 8px; font: inherit; color: inherit;
       }
-      button.primary { background: #4F46E5; border-color: #4F46E5; color: #FFFFFF; }
+      #groups { max-height: 300px; overflow: auto; border: 1px solid #E6E1F0; border-radius: 10px; padding: 6px 8px; }
+      details { border-bottom: 1px solid #F3F0F8; padding: 2px 0; }
+      details:last-child { border-bottom: 0; }
+      summary { cursor: pointer; font-weight: 700; font-size: 12px; letter-spacing: .4px; padding: 4px 2px; }
+      summary .count { font-weight: 400; color: #ABA4C4; }
+      .items { padding: 2px 0 6px 18px; }
+      label { display: flex; align-items: center; gap: 8px; padding: 2px 0; cursor: pointer; font-size: 12px; }
+      label .dim { color: #ABA4C4; font-size: 11px; margin-left: auto; }
+      label.inline { justify-content: space-between; }
+      label.inline input, label.inline select {
+        flex: 0 0 58%; padding: 5px 8px; border: 1px solid #E6E1F0;
+        border-radius: 6px; font: inherit; color: inherit; background: #FFFFFF;
+      }
+      p.hint { margin: 6px 0 2px; font-size: 11px; color: #ABA4C4; }
+      fieldset { border: 1px solid #E6E1F0; border-radius: 10px; padding: 8px 12px; margin: 12px 0; }
+      legend { font-size: 11px; font-weight: 700; letter-spacing: .6px; color: #7C7699; padding: 0 4px; }
+      .row { display: flex; gap: 8px; margin-top: 10px; }
+      button {
+        flex: 1; padding: 8px 12px; border-radius: 8px; border: 1px solid #E6E1F0;
+        background: #FFFFFF; color: #4A4470; font-weight: 600; cursor: pointer;
+      }
+      button.primary { background: #403D88; border-color: #403D88; color: #FFFFFF; }
       button:disabled { opacity: .55; cursor: progress; }
-      .mini { font-size: 11px; color: #94A3B8; }
       #status {
         margin-top: 10px; padding: 9px 10px; border-radius: 8px; font-size: 12px;
-        background: #F1F5F9; color: #334155; min-height: 18px;
+        background: #F3F0F8; color: #4A4470; min-height: 18px;
       }
-      #status.error { background: #FEF2F2; color: #DC2626; }
-      #status.ok { background: #ECFDF5; color: #059669; }
+      #status.error { background: #FBECEF; color: #C25B72; }
+      #status.ok { background: #E8F3EF; color: #4E8A76; }
     </style>
   </head>
   <body>
     <h1>Modern Wireframe Kit</h1>
-    <p class="lead">Drops a full modern-style UI component library onto the current page.</p>
+    <p class="lead">Every component lands on its own board, so you can restyle and regroup them freely.</p>
 
-    <fieldset>
-      <legend>SECTIONS</legend>
-      <div id="groups" class="mini">Loading…</div>
-    </fieldset>
+    <input type="search" id="filter" placeholder="Filter components…" />
+    <div id="groups">Loading…</div>
 
     <fieldset>
       <legend>OPTIONS</legend>
       <label><input type="checkbox" id="asComponents" checked /> Register each board as a library component</label>
+      <label><input type="checkbox" id="newPage" checked /> Draw on a new page</label>
+      <label class="inline">Page name
+        <input type="text" id="pageName" value="Wireframe Kit" />
+      </label>
+      <label class="inline">Page width
+        <select id="pageWidth">
+          <option value="1440" selected>1440 px (desktop)</option>
+          <option value="1920">1920 px</option>
+          <option value="2560">2560 px</option>
+          <option value="0">Fit the widest component</option>
+        </select>
+      </label>
+      <p class="hint">The page is never narrower than the widest component you picked, so nothing is clipped.</p>
     </fieldset>
 
     <div class="row">
@@ -48,15 +75,17 @@
       <button id="none">Clear</button>
     </div>
     <div class="row">
-      <button id="run" class="primary">Generate kit</button>
+      <button id="run" class="primary">Generate selection</button>
     </div>
 
-    <div id="status">Pick the sections you need, then generate.</div>
+    <div id="status">Pick the components you need, then generate.</div>
 
     <script>
       var groupsEl = document.getElementById("groups");
       var statusEl = document.getElementById("status");
+      var filterEl = document.getElementById("filter");
       var runBtn = document.getElementById("run");
+      var catalog = [];
 
       function send(msg) { window.parent.postMessage(msg, "*"); }
 
@@ -65,50 +94,99 @@
         statusEl.className = kind || "";
       }
 
-      function renderGroups(list) {
-        groupsEl.innerHTML = "";
-        list.forEach(function (g) {
-          var label = document.createElement("label");
-          var cb = document.createElement("input");
-          cb.type = "checkbox";
-          cb.value = g;
-          cb.checked = true;
-          cb.className = "group";
-          label.appendChild(cb);
-          label.appendChild(document.createTextNode(g));
-          groupsEl.appendChild(label);
+      function shortName(name) {
+        var i = name.indexOf("/");
+        return i === -1 ? name : name.slice(i + 1);
+      }
+
+      function render(list) {
+        var groups = [];
+        var byGroup = {};
+        list.forEach(function (c) {
+          if (!byGroup[c.group]) { byGroup[c.group] = []; groups.push(c.group); }
+          byGroup[c.group].push(c);
         });
+
+        groupsEl.innerHTML = "";
+        if (!groups.length) { groupsEl.textContent = "No component matches that filter."; return; }
+
+        groups.forEach(function (g) {
+          var d = document.createElement("details");
+          d.open = groups.length <= 3;
+          var s = document.createElement("summary");
+          s.innerHTML = g + ' <span class="count">(' + byGroup[g].length + ")</span>";
+          s.title = "Shift click to toggle the whole group";
+          s.onclick = function (e) {
+            if (!e.shiftKey) return;
+            e.preventDefault();
+            var boxes = d.querySelectorAll("input.item");
+            var on = !boxes[0].checked;
+            boxes.forEach(function (c) { c.checked = on; });
+          };
+          d.appendChild(s);
+
+          var wrap = document.createElement("div");
+          wrap.className = "items";
+          byGroup[g].forEach(function (c) {
+            var label = document.createElement("label");
+            var cb = document.createElement("input");
+            cb.type = "checkbox";
+            cb.value = c.name;
+            cb.checked = true;
+            cb.className = "item";
+            var dim = document.createElement("span");
+            dim.className = "dim";
+            dim.textContent = c.w + "×" + c.h;
+            label.appendChild(cb);
+            label.appendChild(document.createTextNode(shortName(c.name)));
+            label.appendChild(dim);
+            wrap.appendChild(label);
+          });
+          d.appendChild(wrap);
+          groupsEl.appendChild(d);
+        });
+      }
+
+      function applyFilter() {
+        var q = filterEl.value.trim().toLowerCase();
+        render(!q ? catalog : catalog.filter(function (c) {
+          return (c.group + " " + c.name).toLowerCase().indexOf(q) !== -1;
+        }));
       }
 
       function selected() {
         return Array.prototype.slice
-          .call(document.querySelectorAll("input.group:checked"))
+          .call(document.querySelectorAll("input.item:checked"))
           .map(function (c) { return c.value; });
       }
 
-      document.getElementById("all").onclick = function () {
-        document.querySelectorAll("input.group").forEach(function (c) { c.checked = true; });
-      };
-      document.getElementById("none").onclick = function () {
-        document.querySelectorAll("input.group").forEach(function (c) { c.checked = false; });
-      };
+      function setAll(on) {
+        document.querySelectorAll("input.item").forEach(function (c) { c.checked = on; });
+      }
+
+      filterEl.oninput = applyFilter;
+      document.getElementById("all").onclick = function () { setAll(true); };
+      document.getElementById("none").onclick = function () { setAll(false); };
 
       runBtn.onclick = function () {
-        var groups = selected();
-        if (!groups.length) { setStatus("Select at least one section.", "error"); return; }
+        var names = selected();
+        if (!names.length) { setStatus("Select at least one component.", "error"); return; }
         runBtn.disabled = true;
-        setStatus("Generating " + groups.length + " section(s)…");
+        setStatus("Generating " + names.length + " component(s)…");
         send({
           type: "generate",
-          groups: groups,
-          asComponents: document.getElementById("asComponents").checked
+          names: names,
+          asComponents: document.getElementById("asComponents").checked,
+          newPage: document.getElementById("newPage").checked,
+          pageName: document.getElementById("pageName").value.trim() || "Wireframe Kit",
+          pageWidth: Number(document.getElementById("pageWidth").value)
         });
       };
 
       window.addEventListener("message", function (e) {
         var data = e.data;
         if (!data || !data.type) return;
-        if (data.type === "groups") renderGroups(data.payload);
+        if (data.type === "catalog") { catalog = data.payload || []; applyFilter(); }
         if (data.type === "done") { runBtn.disabled = false; setStatus(data.payload, "ok"); }
         if (data.type === "error") { runBtn.disabled = false; setStatus("Failed: " + data.payload, "error"); }
       });

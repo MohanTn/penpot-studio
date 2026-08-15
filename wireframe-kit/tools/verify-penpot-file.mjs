@@ -9,6 +9,14 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { Penpot } from './penpot-api.mjs';
+import { loadKit } from './record.mjs';
+
+/* expectations come from the catalog itself, so adding an atom never fails the round trip */
+const KIT = loadKit().kit;
+const KIT_GROUPS = [...KIT.GROUPS];
+const KIT_BOARDS = KIT.CATALOG.length;
+const KIT_SAMPLE = ['Nav/Header desktop', 'Nav/Header mobile hamburger', 'Dropdown/Open',
+  'Button/Primary', 'KPI/Card basic', 'Hero/Split with visual', 'Overlay/Modal dialog', 'Page/Dashboard template'];
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const FILE = process.argv[2] || path.join(here, '..', 'dist', 'modern-wireframe-kit.penpot');
@@ -52,11 +60,10 @@ async function main() {
   const file = await api.getFile(imported.id);
   const pages = file.data.pagesIndex;
   const pageNames = Object.values(pages).map((p) => p.name);
-  check('8 pages restored', Object.keys(pages).length === 8, pageNames.join(', '));
+  check(`${KIT_GROUPS.length} pages restored`, Object.keys(pages).length === KIT_GROUPS.length, pageNames.join(', '));
   check(
     'pages keep their group names',
-    ['Foundations', 'Navigation', 'Inputs', 'Atoms', 'Data', 'Sections', 'Overlays', 'Templates']
-      .every((n) => pageNames.includes(n)),
+    KIT_GROUPS.every((n) => pageNames.includes(n)),
     pageNames.join(', ')
   );
 
@@ -65,19 +72,18 @@ async function main() {
   console.log('  info shape types:', JSON.stringify(byType));
 
   const boards = objects.filter((o) => o.type === 'frame' && o.id !== '00000000-0000-0000-0000-000000000000');
-  check('50 boards restored', boards.length === 50, String(boards.length));
+  check(`${KIT_BOARDS} boards restored`, boards.length === KIT_BOARDS, String(boards.length));
   check('text shapes restored', (byType.text || 0) > 400, String(byType.text || 0));
   check('vector paths restored', (byType.path || 0) > 100, String(byType.path || 0));
   check('rects restored', (byType.rect || 0) > 350, String(byType.rect || 0));
   check('ellipses restored', (byType.circle || 0) > 40, String(byType.circle || 0));
 
   const components = Object.values(file.data.componentsV2 ? file.data.components : file.data.components || {});
-  check('50 components in the library', components.length === 50, String(components.length));
+  check(`${KIT_BOARDS} components in the library`, components.length === KIT_BOARDS, String(components.length));
   check('file is flagged as a shared library', imported.isShared === true, JSON.stringify(imported.isShared));
 
   const named = new Set(boards.map((b) => b.name));
-  for (const want of ['Nav/Header desktop', 'Nav/Header mobile hamburger', 'Input/Dropdown open (DDL)',
-    'Atom/Buttons', 'KPI/Card basic', 'Hero/Split with visual', 'Overlay/Modal dialog', 'Page/Dashboard template']) {
+  for (const want of KIT_SAMPLE) {
     check(`board present: ${want}`, named.has(want));
   }
 

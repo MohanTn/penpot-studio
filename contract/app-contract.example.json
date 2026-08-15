@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "app": {
+    "name": "Orders",
+    "lang": "typescript",
+    "outDir": "src"
+  },
+  "auth": {
+    "mode": "session",
+    "publicRoutes": ["/login"]
+  },
+  "entities": {
+    "Session": {
+      "collection": "sessions",
+      "key": "string",
+      "fields": {
+        "id": "string",
+        "userId": "ref:User",
+        "expiresAt": "date"
+      }
+    },
+    "Order": {
+      "collection": "orders",
+      "key": "string",
+      "fields": {
+        "id": "string",
+        "total": "number",
+        "status": "enum:open|paid|void",
+        "placedAt": "date"
+      }
+    }
+  },
+  "endpoints": [
+    {
+      "method": "POST",
+      "path": "/sessions",
+      "entity": "Session",
+      "auth": "anonymous",
+      "request": { "email": "string", "password": "string" },
+      "response": { "token": "string" },
+      "rules": ["rate-limit=5/min", "lock the account after 5 failed attempts"]
+    },
+    {
+      "method": "GET",
+      "path": "/orders",
+      "entity": "Order",
+      "auth": "session",
+      "request": { "status": "string", "page": "number" },
+      "response": { "items": "Order[]", "total": "number" },
+      "rules": ["only orders owned by the caller"]
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "branch": "pipeline-worker/tmp-58c8e555",
+  "targetBranch": "main",
+  "worktreePath": "/tmp/pipeline-worker-nNnze8/worktree",
+  "ciFixAttempt": 0,
+  "conflictAttempt": 0,
+  "phase": "diff",
+  "changedFiles": [
+    "README.md",
+    "financial-dashboard - Penpot_files/config.js",
+    "financial-dashboard - Penpot_files/libs.js",
+    "financial-dashboard - Penpot_files/main.css",
+    "financial-dashboard - Penpot_files/polyfills.js",
+    "financial-dashboard - Penpot_files/rasterizer.html",
+    "plugin/manifest.json",
+    "plugin/plugin.js",
+    "plugin/ui.html",
+    "wireframe-kit/dist/build-summary.json",
+    "wireframe-kit/dist/modern-wireframe-kit.penpot",
+    "wireframe-kit/dist/preview.html",
+    "wireframe-kit/manifest.json",
+    "wireframe-kit/plugin.js",
+    "wireframe-kit/test/kit.test.mjs",
+    "wireframe-kit/test/to-penpot.test.mjs",
+    "wireframe-kit/test/tokens.test.mjs",
+    "wireframe-kit/tools/verify-penpot-file.mjs",
+    "wireframe-kit/ui.html"
+  ],
+  "untrackedFiles": [
+    ".claude/",
+    ".gitignore",
+    ".pipeline-worker/",
+    "contract/",
+    "plugin/GRAMMAR.md",
+    "plugin/package.json",
+    "plugin/test/",
+    "plugin/tools/"
+  ],
+  "startedAt": "2026-08-15T19:46:42.393Z",
+  "updatedAt": "2026-08-15T19:46:42.393Z",
+  "history": [
+    {
+      "at": "2026-08-15T19:46:42.393Z",
+      "phase": "diff",
+      "level": "info",
+      "message": "Created worktree at /tmp/pipeline-worker-nNnze8/worktree (temp branch pipeline-worker/tmp-58c8e555)"
+    }
+  ]
+}

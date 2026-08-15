@@ -1,0 +1,11 @@
+{
+  "name": "penpot-design-export",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Penpot plugin that exports the current page as a mermaid flow plus a machine-readable ui-spec.json, and merges that spec with a behavior contract into a build plan.",
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "serve": "python3 -m http.server 4400",
+    "plan": "node tools/plan-build.mjs"
+  }
+}

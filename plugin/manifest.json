@@ -1,7 +1,7 @@
 {
-  "name": "Mermaid Flow Export",
+  "name": "Design Export",
   "host": "http://localhost:4400",
   "code": "plugin.js",
-  "description": "Walk boards + click interactions on the current page and export them as a mermaid flowchart.",
-  "permissions": ["content:read"]
+  "description": "Export the current page as a mermaid interaction flow and as ui-spec.json, a machine-readable screen spec for the scaffold build pipeline.",
+  "permissions": ["content:read", "library:read"]
 }

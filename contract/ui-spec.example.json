@@ -1,0 +1,85 @@
+{
+  "version": 1,
+  "generatedAt": "2026-08-15T00:00:00.000Z",
+  "page": "Page 1",
+  "tokens": {
+    "colors": [{ "name": "primary", "value": "#4B3FA7" }],
+    "typographies": [{ "name": "H1", "fontFamily": "Inter", "fontSize": "32", "fontWeight": "700" }]
+  },
+  "screens": [
+    {
+      "id": "login",
+      "penpotId": "b-login",
+      "name": "Login",
+      "route": "/login",
+      "size": { "width": 1440, "height": 900 },
+      "regions": [{ "name": "form", "penpotId": "s-form", "components": [] }],
+      "components": [],
+      "fields": [
+        { "name": "email", "type": "email", "rules": ["required"], "region": "form", "penpotId": "s-email", "inferred": false },
+        { "name": "password", "type": "password", "rules": ["required", "min=12"], "region": "form", "penpotId": "s-pw", "inferred": false }
+      ],
+      "actions": [
+        {
+          "id": "sign-in",
+          "label": "Sign in",
+          "method": "POST",
+          "path": "/sessions",
+          "intent": null,
+          "navigatesTo": "orders",
+          "trigger": "click",
+          "region": "form",
+          "penpotId": "s-signin",
+          "inferred": false
+        }
+      ],
+      "data": [],
+      "states": ["error"],
+      "notes": ["lock the form after 5 failures"],
+      "text": ["Sign in", "Email", "Password"]
+    },
+    {
+      "id": "orders",
+      "penpotId": "b-orders",
+      "name": "Orders",
+      "route": "/orders",
+      "size": { "width": 1440, "height": 900 },
+      "regions": [
+        { "name": "header", "penpotId": "s-header", "components": ["KpiCard"] },
+        { "name": "body", "penpotId": "s-body", "components": [] }
+      ],
+      "components": [{ "name": "KpiCard", "penpotId": "s-kpi", "inferred": false }],
+      "fields": [
+        { "name": "status", "type": "enum", "rules": [], "region": "header", "penpotId": "s-status", "inferred": false }
+      ],
+      "actions": [
+        {
+          "id": "refresh",
+          "label": "Refresh",
+          "method": "GET",
+          "path": "/orders",
+          "intent": null,
+          "navigatesTo": null,
+          "trigger": "click",
+          "region": "header",
+          "penpotId": "s-refresh",
+          "inferred": false
+        }
+      ],
+      "data": [
+        {
+          "collection": "orders",
+          "columns": ["id", "total", "status", "placedAt"],
+          "region": "body",
+          "penpotId": "s-table",
+          "inferred": false
+        }
+      ],
+      "states": ["empty", "loading"],
+      "notes": [],
+      "text": ["Orders", "Total", "Status"]
+    }
+  ],
+  "flows": [{ "from": "login", "to": "orders", "via": "sign-in", "trigger": "click" }],
+  "warnings": []
+}
